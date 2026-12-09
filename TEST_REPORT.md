@@ -1,0 +1,32 @@
+# v2.1.0-rc.2 — double verification report
+
+Baseline: exact RPG_Asset_Forge_v2.1.0_RC1.zip, extracted to a separate directory; original retained. Superpowers systematic debugging, test-first and verification guidance used. This is a self-review, not an independent security audit.
+
+## Findings and changes
+1. Exported unfiltered SVG used an attribute-free group rejected by its own importer. Browser regression failed before change and passed afterwards. The importer accepts exactly one attribute-free group containing direct supported paths; arbitrary nested, styled or transformed groups remain rejected.
+2. Save could silently discard unapplied path text. Browser regression failed before change and passed afterwards. Save now requires Apply Path; also refuses unfinished point drawing. Other editor actions may still reset unapplied path text; uncommitted drafts are not autosaved.
+3. Twenty-six of 160 built-in geometries used absolute arc commands unsupported by the editor. Three Node tests failed before change and passed afterwards. Validated A commands, nonnegative radii, binary flags, coordinate labels and uniform scaling now supported. All 160 unfiltered built-in SVGs were subsequently re-imported in Chromium with canonical path and style equality. General SVG and glow/filter-bearing exports remain unsupported for re-import.
+4. Python tests now explicitly read UTF-8 rather than relying on OS defaults; Windows execution remains unverified. New regression suite added to CI.
+
+## Two complete final verification rounds
+Both rounds independently ran `npm test` (20 named tests, 0 failures, plus two baseline assertion groups), `npm run build` twice with matching SHA-256, and all seven Python/Chromium suites (browser, preset, audit, workshop, studio, quality, release). Both passed. See the accompanying logs for actual output. Tests include 10 resolutions, 160 atlas/PNG pixel matches, 160 SVG re-import geometry/style comparisons, 9 unsafe/unsupported SVG fixtures, old workspace migration, collection export, layer editing and mobile layout. Chromium tests use in-memory HTML; the recovery test uses synthetic storage. Some assertions were added after implementation; not every assertion had a separate RED run. No claim of exhaustive coverage or zero defects.
+
+## Release blockers / environment limits
+- Chromium file and HTTP localhost navigation failed with ERR_BLOCKED_BY_ADMINISTRATOR. Actual browser localStorage/reload could not be verified; the synthetic adapter tests committed workspace recovery only.
+- Firefox and Playwright WebKit binaries were not installed; Windows and real Safari unavailable. Existing CI matrix is configured but not executed remotely.
+- Unity/Godot executables not available; no Phaser runtime execution. Atlas/PNG pixel equality and Phaser metadata coordinates are checked, not native integration.
+- Nine SVG rejection fixtures and source review are limited security checks, not independent penetration testing. No independent reviewer was available.
+- Existing license and icon/catalog sources unchanged. No repository publication or license change. Resolve rights and release gates before public open-source release.
+
+## RC3 launch packaging regression (2026-12-09)
+The RC2 GitHub source archive was not double-click runnable: root index.html referenced external ES modules. The new packaging test failed on RC2 after building and passed on RC3. The root entry and dist/index.html are now byte-identical, standalone, and contain no external script or stylesheet references. START.bat and start.sh open the root entry without a build step. Source modules and the HTML template remain editable.
+Fresh checks: npm test (20/20), npm run test:launch, root browser smoke (160 icons, search, ZIP download and studio dialog), and browser_test.py (all ten PNG sizes, modifiers, all-160 atlas pixel equivalence, filters, mobile layout and no page errors) passed. Chromium ran using TEST_IN_MEMORY=1. Direct file:// navigation was attempted for both old entry points, but the environment denied navigation (ERR_BLOCKED_BY_ADMINISTRATOR); a native Windows launch remains unverified. New CI runs the root entry test with actual file navigation. No license or catalog changes. No remote publishing occurred during this repair.
+
+## RC4 interaction repair and two-pass verification
+- Original RC3 archive was inspected, not modified. README.md and LICENSE.txt are present. Original license and catalog geometry are preserved.
+- Direct file:// browser launch again failed with ERR_BLOCKED_BY_ADMINISTRATOR in this environment. Chromium was loaded with the exact shipped HTML using set_content; real Playwright keyboard, clicks, file downloads, and cancellation were used. Native Windows and Chrome translation behavior remain unverified.
+- Reproduced RC3's card destruction on ten consecutive input events: first card identity changed. This is a concrete performance issue, but the user's specific freeze is not reproduced on their PC. RC4 updates preview sources in place, lazy-loads thumbnails and coalesces continuous input and change events for 120 ms. A partially repaired build with immediate change-handler refresh took 21.61 seconds in the extended slider scenario; final RC4 took 0.37 s and 0.36 s in two local runs. Timing is environment-specific and not a Windows performance guarantee.
+- Two rounds: npm test 20/20, launch static check, nine browser suites (launch_browser, browser, preset, audit, workshop, studio, quality, release, interaction) all passed. Both bulk stress scenarios also passed in separate successful runs. The combined second command timed out after the first bulk size; the full standalone stress rerun passed, including both sizes.
+- Stress round 1: 160 PNGs at 256px in 2.87s (67ms maximum sampled heartbeat gap), 160 PNGs at 512px in 2.97s (66ms). Round 2 rerun: 2.92s (56ms) and 2.95s (55ms). Each ZIP was checked for CRC integrity and all 160 PNG dimensions/nonempty pixels, then search, selection and visual editor exercised. No browser page errors in those tests.
+- Repeated single-item exports, theme toggles, 20 keyboard increments plus rapid synthetic input, cancel/retry and export manifest version were tested. Previous RC3 export manifest reported rc.2; RC4 now reports rc.4.
+- Remaining limitations: real Windows file launch and exact freeze reproduction, Firefox/WebKit, real persistent browser storage, native engine integrations, independent audit and license approval. Do not make public. No remote changes.

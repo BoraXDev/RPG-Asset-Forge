@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG ASSET FORGE - Professional Generator</title>
+  <script type="module" src="./src/main.js"></script>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body data-theme="dark-fantasy">
+
+    <aside class="sidebar" aria-label="Design settings">
+        <div class="logo">
+            <h1>RPG FORGE <span style="font-size: 0.6rem; vertical-align: top; color: #fff; background: #c00; padding: 2px 8px; border-radius: 4px; font-weight: 800;">PRO</span></h1>
+            <p>Ultimate Studio · v2.1.0-rc.4</p>
+            <div class="doc-links" style="margin-top: 8px; font-family: var(--font-ui); font-size: 0.78rem; display: flex; gap: 10px; align-items: center;">
+                <a href="README.md" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px dotted currentColor; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">📄 README</a>
+                <span style="color: var(--text); opacity: 0.4;">•</span>
+                <a href="LICENSE.txt" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px dotted currentColor; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">📜 License</a>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label>Master Theme</label>
+            <div class="toggle-container">
+                <button class="toggle-btn active" id="themeDark">Fantasy</button>
+                <button class="toggle-btn" id="themeSciFi">Sci-Fi</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label>Export Resolution</label>
+            <div class="toggle-container">
+                <button class="toggle-btn" id="scale1x">1x</button>
+                <button class="toggle-btn" id="scale2x">2x</button>
+                <button class="toggle-btn active" id="scale3x">3x</button>
+                <button class="toggle-btn" id="scale4x">4x</button>
+            </div>
+            <div class="toggle-container" style="margin-top:6px;">
+                <button class="toggle-btn preset-btn" id="preset32" title="32×32px — Unity/Godot standard">32px</button>
+                <button class="toggle-btn preset-btn" id="preset64" title="64×64px — HD game standard">64px</button>
+            </div>
+            <label for="largeSize">Extended resolution</label>
+            <select id="largeSize"><option value="">Standard preset</option><option>128</option><option>256</option><option>512</option><option>1024</option></select>
+            <small class="help-text">Large batches and atlases are limited to protect browser memory.</small>
+        </div>
+
+        <!-- Reality Modifiers Panel Container -->
+        <div id="modPanelContainer"></div>
+
+        <div class="cust-divider"></div>
+        <div class="control-group">
+            <label>Icon Customization</label>
+            <div class="cust-row">
+                <label for="custPrimary">Primary</label>
+                <input type="color" id="custPrimary" class="cust-swatch" value="#b8a880">
+            </div>
+            <div class="cust-row">
+                <label for="custGlow">Glow</label>
+                <input type="range" class="cust-slider" id="custGlow" min="0" max="50" value="0">
+                <span class="cust-val" id="custGlowVal">0</span>
+            </div>
+            <div class="cust-row">
+                <label for="custStroke">Stroke</label>
+                <input type="range" class="cust-slider" id="custStroke" min="0" max="5" step="0.5" value="2">
+                <span class="cust-val" id="custStrokeVal">2px</span>
+            </div>
+        </div>
+
+        <label for="palette" class="help-text">Color palette</label><select id="palette"><option value="">Choose palette</option><option value="forest">Forest · jade</option><option value="ember">Ember · copper</option><option value="arcane">Arcane · violet</option><option value="frost">Frost · ice blue</option><option value="gold">Royal · gold</option><option value="mono">Monochrome · white</option></select><button class="action-btn" id="resetStyle">Reset customization</button>
+        <div class="control-group preset-panel">
+            <label>Reusable design settings</label>
+            <button class="action-btn" id="savePreset" type="button">Save preset (JSON)</button>
+            <label for="loadPreset">Load preset (JSON)</label>
+            <input type="file" id="loadPreset" accept=".json,application/json">
+            <small id="presetStatus" class="help-text" role="status">Save or reuse your theme, color, glow, stroke, size and modifiers.</small>
+        </div>
+        <div class="control-group preset-panel"><label>Portable workspace</label><button class="action-btn" id="saveWorkspace" type="button">Save workspace (JSON)</button><label for="loadWorkspace">Load / replace workspace</label><input type="file" id="loadWorkspace" accept=".json,application/json"><label><input type="checkbox" id="autoSave"> Local recovery (opt-in)</label><small id="recoveryStatus" role="status" class="help-text">Off. Save JSON for portable backups.</small><small id="workspaceStatus" class="help-text" role="status">Save custom icons, collection and design settings before closing.</small></div>
+        <div class="info-panel" id="infoPanel">
+            <div class="info-row"><span class="info-key">Icons</span><span class="info-val" id="infIcons">160</span></div>
+            <div class="info-row"><span class="info-key">Size</span><span class="info-val" id="infSize">72px</span></div>
+        </div>
+    </aside>
+
+    <main class="workspace">
+        <div class="catalog-search-wrap"><h2 class="library-title">Icon library</h2><p class="library-subtitle">Browse, customize and export game-ready icons.</p>
+            <input type="text" id="catalogSearch" aria-label="Search icons" class="catalog-search" placeholder="SEARCH CATALOG...">
+            <div class="workshop-toolbar"><button type="button" class="action-btn primary" id="studioOpen">+ Visual studio</button><button type="button" class="action-btn" id="customOpen">+ Custom icon</button><button type="button" class="action-btn" id="addFiltered">Add visible</button><button type="button" class="action-btn" id="clearCollection">Clear collection</button><label class="collection-filter"><input type="checkbox" id="collectionOnly"> My collection (<span id="collectionCount">0</span>)</label></div>
+            <div class="category-filters" id="categoryFilters">
+                <!-- Dynamically populated from AssetDatabase -->
+            </div>
+        </div>
+        <div class="preview-area" id="mainGrid">
+            <div class="asset-grid" id="assetGrid"><p class="empty-state" role="alert">Starting the icon library… If this message remains, JavaScript did not start. Open the extracted standalone index.html in a modern browser.</p></div>
+        </div>
+    </main>
+    <aside class="export-panel" aria-label="Inspector and export">
+        <h2>Inspector</h2>
+        <div class="selection-info inspector"><img id="selectedPreview" alt="" width="96" height="96" hidden><div><div id="selectionInfo" aria-live="polite">Select an icon to inspect it.</div><div id="selectedMetadata" class="help-text"></div><button id="toggleCollection" class="action-btn" hidden>Add to collection</button><button id="editCustom" class="action-btn" hidden>Edit custom icon</button><button id="removeCustom" class="action-btn" hidden>Remove custom icon</button><button id="clearSelection" class="action-btn" hidden>Clear selection</button></div></div>
+        <h2>Export assets</h2>
+        <div class="control-group" style="margin-top: auto; gap: 10px;">
+            <div class="progress-container" id="pCont" role="progressbar" aria-label="Export progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-bar" id="pBar"></div>
+            </div>
+            <div class="status-box">
+                <span class="status" id="statLabel" role="status" aria-live="polite">Awaiting production...</span>
+                <span class="status" id="statProg" style="font-weight: 700; font-size: 0.8rem;">0%</span>
+            </div>
+            <label for="exportScope">Export scope</label>
+            <select id="exportScope"><option value="filtered">Filtered catalog</option><option value="all">All 160 icons</option><option value="selected">Selected icon</option><option value="collection">My collection</option></select>
+            <small id="exportEstimate" class="help-text" role="status"></small>
+            <button class="action-btn primary" id="btnZip">Export Asset Pack (ZIP)</button>
+            <button class="action-btn" id="btnAtlas">Export Sprite Sheet (Atlas)</button>
+            <button class="action-btn" id="cancelExport" hidden>Cancel export</button>
+        </div>
+
+    </aside>
+
+<dialog id="customDialog" aria-labelledby="customTitle"><form id="customForm"><h2 id="customTitle">Custom icon workshop</h2><p class="help-text">Use your own or authorized artwork. Paste a single absolute SVG path on a 24 × 24 canvas; no SVG tags or relative commands.</p><label for="customId">Unique ID (custom_…)</label><input id="customId" required maxlength="55"><label for="customName">Name</label><input id="customName" required maxlength="64"><label for="customTags">Tags (comma separated)</label><input id="customTags" maxlength="400"><label for="customPath">Path data</label><textarea id="customPath" required maxlength="2048" rows="5"></textarea><small class="help-text">Example: M 4 4 L 20 4 L 20 20 L 4 20 Z. Commands M L H V C S Q T A Z; write each command explicitly.</small><p id="customError" role="alert"></p><div class="dialog-actions"><button type="button" id="customCancel" class="action-btn">Cancel</button><button type="submit" id="customCommit" class="action-btn primary">Save icon</button></div></form></dialog>
+<dialog id="studioDialog" aria-labelledby="studioTitle"><form id="studioForm"><header class="studio-header"><div><span class="studio-eyebrow">RPG FORGE / STUDIO</span><h2 id="studioTitle">Layered icon editor</h2><p class="help-text">Build icons visually on a 24 × 24 grid. Add shapes or click points to draw a path.</p></div><img id="studioPreview" width="72" height="72" alt="Export preview"></header><div class="studio-layout"><section class="studio-board"><svg id="studioCanvas" viewBox="-2 -2 28 28" aria-label="Drawing canvas"></svg><div class="studio-tools"><label for="studioShape">Shape</label><select id="studioShape"><option>rectangle</option><option>diamond</option><option>circle</option><option>triangle</option><option>line</option><option>cross</option></select><button type="button" class="action-btn" id="studioAdd">Add shape</button></div><div class="studio-tools"><label><input type="checkbox" id="studioClosePath" checked> Close path</label><button type="button" class="action-btn" id="studioFinish">Finish drawing</button><button type="button" class="action-btn" id="studioClearPoints">Clear points</button></div><p id="studioLayerCount" class="help-text" role="status"></p></section><section class="studio-inspector"><label for="studioLayers">Layers (bottom → top)</label><select size="4" id="studioLayers"></select><div class="studio-tools"><button type="button" class="action-btn" id="studioUp">Move earlier</button><button type="button" class="action-btn" id="studioDown">Move later</button><button type="button" class="action-btn" id="studioRemove">Remove</button></div><div class="studio-tools"><button type="button" class="action-btn" id="studioUndo">Undo</button><button type="button" class="action-btn" id="studioRedo">Redo</button></div><div class="studio-tools"><label for="studioColor">Layer color</label><input type="color" id="studioColor" value="#b8a880"><label><input type="checkbox" id="studioInherit"> Theme color</label><label><input type="checkbox" id="studioFill"> Fill</label></div><label for="studioStroke">Stroke width (0–5)</label><input type="range" id="studioStroke" min="0" max="5" step="0.5"><label for="studioPath">Path coordinates (advanced / keyboard)</label><textarea id="studioPath" rows="3" maxlength="2048"></textarea><button type="button" class="action-btn" id="studioApplyPath">Apply path</button><label for="studioCoordinate">Path point / curve control coordinate</label><select id="studioCoordinate"></select><label for="studioCoordinateValue">New coordinate (−128 to 128)</label><input id="studioCoordinateValue" type="number" step="any"><button type="button" class="action-btn" id="studioCoordinateApply">Update coordinate</button><div class="studio-meta"><label>Move X<input id="studioDx" type="number" step="0.5" value="0"></label><label>Move Y<input id="studioDy" type="number" step="0.5" value="0"></label><label>Scale<input id="studioScale" type="number" min="0.1" max="8" step="0.1" value="1"></label></div><button type="button" class="action-btn" id="studioTransform">Transform layer</button><label for="studioSvgImport">Import SVG paths (limited format)</label><input type="file" id="studioSvgImport" accept=".svg,image/svg+xml"></section></div><div class="studio-meta"><label>Unique ID<input id="studioId" required maxlength="55"></label><label>Name<input id="studioName" required maxlength="64"></label><label>Tags<input id="studioTags" maxlength="400"></label></div><p id="studioError" role="alert"></p><div class="dialog-actions"><button type="button" class="action-btn" id="studioCancel">Cancel</button><button type="submit" class="action-btn primary" id="studioCommit">Save layered icon</button></div></form></dialog>
+</body>
+</html>

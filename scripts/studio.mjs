@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateCustomIcon,validateWorkspace,makeWorkspace} from '../src/workshop.js';
+import {svgFor} from '../src/render.js';
+import {assets} from '../src/catalog.js';
+const settings={theme:'dark-fantasy',primary:'#123456',stroke:2,glow:0,size:72,mods:new Set()};
+const layer={p:'M 4 4 L 20 4 L 20 20 Z',color:'#ff0000',fill:true,stroke:1};
+const icon={id:'custom_studio',name:'Studio',p:layer.p,tags:[],layers:[layer,{...layer,color:null,fill:false,stroke:2}]};
+test('layered custom icon persists and renders two independently styled paths',()=>{const a=validateCustomIcon(icon,new Set());assert.equal(a.layers?.length,2);const svg=svgFor(a,settings);assert.match(svg,/fill="#ff0000"/);assert.match(svg,/stroke="#123456"/);assert.equal((svg.match(/<path /g)||[]).length,2);});
+test('invalid layer payloads rejected instead of silently discarded',()=>{for(const layers of [[],Array(13).fill(layer),[{...layer,color:'url(https://example.com)'}],[{...layer,fill:'yes'}],[{...layer,stroke:Infinity}],[{...layer,p:'M 0 0 L 999 0'}]])assert.throws(()=>validateCustomIcon({...icon,layers},new Set()));});
+test('workspace v2 retains layers and v1 imports legacy path icons',()=>{const w=makeWorkspace(settings,[icon],new Set([icon.id]),assets);assert.equal(w.version,2);assert.equal(validateWorkspace(JSON.parse(JSON.stringify(w)),assets).custom[0].layers.length,2);const legacy={...w,version:1,custom:[{id:icon.id,name:icon.name,p:icon.p,tags:[]}]};assert.equal(validateWorkspace(legacy,assets).custom[0].p,icon.p);assert.throws(()=>validateWorkspace({...w,version:1},assets));});

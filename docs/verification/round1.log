@@ -1,0 +1,194 @@
+
+> rpg-asset-forge-recovered@2.1.0-rc.2 test
+> node scripts/test.mjs && node --test scripts/regression.mjs scripts/workshop.mjs scripts/studio.mjs scripts/quality.mjs
+
+PASS catalog, mod references, SVG, ZIP signature, CRC32, duplicate/traversal rejection
+PASS extended resolutions, memory guards, ZIP path and filename validation
+TAP version 13
+# Subtest: canonical tiny coordinates remain valid on reload
+ok 1 - canonical tiny coordinates remain valid on reload
+  ---
+  duration_ms: 1.865673
+  type: 'test'
+  ...
+# Subtest: translation and scaling preserve curve control points and H/V axes
+ok 2 - translation and scaling preserve curve control points and H/V axes
+  ---
+  duration_ms: 0.531521
+  type: 'test'
+  ...
+# Subtest: invalid transform is rejected atomically
+ok 3 - invalid transform is rejected atomically
+  ---
+  duration_ms: 1.170985
+  type: 'test'
+  ...
+# Subtest: coordinate editing preserves command arity and only replaces requested point
+ok 4 - coordinate editing preserves command arity and only replaces requested point
+  ---
+  duration_ms: 1.41295
+  type: 'test'
+  ...
+# Subtest: oversized canonical path rejected before it can corrupt a saved workspace
+ok 5 - oversized canonical path rejected before it can corrupt a saved workspace
+  ---
+  duration_ms: 0.794839
+  type: 'test'
+  ...
+# Subtest: all 160 built-in paths can be edited without changing source catalog
+ok 6 - all 160 built-in paths can be edited without changing source catalog
+  ---
+  duration_ms: 11.777676
+  type: 'test'
+  ...
+# Subtest: arc radius scales, endpoint translates, rotation and flags remain unchanged
+ok 7 - arc radius scales, endpoint translates, rotation and flags remain unchanged
+  ---
+  duration_ms: 0.429317
+  type: 'test'
+  ...
+# Subtest: arc flags and radii validated; coordinate editor identifies arc fields
+ok 8 - arc flags and radii validated; coordinate editor identifies arc fields
+  ---
+  duration_ms: 0.412202
+  type: 'test'
+  ...
+# Subtest: ZIP rejects case-insensitive collisions
+ok 9 - ZIP rejects case-insensitive collisions
+  ---
+  duration_ms: 1.344837
+  type: 'test'
+  ...
+# Subtest: ZIP rejects Windows device names and trailing dots
+ok 10 - ZIP rejects Windows device names and trailing dots
+  ---
+  duration_ms: 1.333501
+  type: 'test'
+  ...
+# Subtest: ZIP rejects file/directory conflicts
+ok 11 - ZIP rejects file/directory conflicts
+  ---
+  duration_ms: 0.574787
+  type: 'test'
+  ...
+# Subtest: aborted ZIP never reads entry data
+ok 12 - aborted ZIP never reads entry data
+  ---
+  duration_ms: 0.702689
+  type: 'test'
+  ...
+# Subtest: ZIP stops after an abort during blob read
+ok 13 - ZIP stops after an abort during blob read
+  ---
+  duration_ms: 0.665613
+  type: 'test'
+  ...
+# Subtest: layered custom icon persists and renders two independently styled paths
+ok 14 - layered custom icon persists and renders two independently styled paths
+  ---
+  duration_ms: 2.028338
+  type: 'test'
+  ...
+# Subtest: invalid layer payloads rejected instead of silently discarded
+ok 15 - invalid layer payloads rejected instead of silently discarded
+  ---
+  duration_ms: 0.597101
+  type: 'test'
+  ...
+# Subtest: workspace v2 retains layers and v1 imports legacy path icons
+ok 16 - workspace v2 retains layers and v1 imports legacy path icons
+  ---
+  duration_ms: 2.658138
+  type: 'test'
+  ...
+# Subtest: 40 new unique paths validate independently of preserved catalog
+ok 17 - 40 new unique paths validate independently of preserved catalog
+  ---
+  duration_ms: 3.402229
+  type: 'test'
+  ...
+# Subtest: path grammar rejects markup, unsupported commands, malformed and oversized input
+ok 18 - path grammar rejects markup, unsupported commands, malformed and oversized input
+  ---
+  duration_ms: 0.317839
+  type: 'test'
+  ...
+# Subtest: custom identity and metadata constraints
+ok 19 - custom identity and metadata constraints
+  ---
+  duration_ms: 0.347654
+  type: 'test'
+  ...
+# Subtest: workspace round trip and rejection of duplicates, dangling references and malformed preset
+ok 20 - workspace round trip and rejection of duplicates, dangling references and malformed preset
+  ---
+  duration_ms: 1.277576
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 129.826234
+
+> rpg-asset-forge-recovered@2.1.0-rc.2 build
+> node scripts/build.mjs
+
+Built standalone dist/index.html
+be766aff2bbf7fb423c12ed538c8f4e3f4de9b74976af46eccc9590405c7050c  dist/index.html
+
+> rpg-asset-forge-recovered@2.1.0-rc.2 build
+> node scripts/build.mjs
+
+Built standalone dist/index.html
+be766aff2bbf7fb423c12ed538c8f4e3f4de9b74976af46eccc9590405c7050c  dist/index.html
+=== browser ===
+PASS 160 cards
+PASS export 24
+PASS export 48
+PASS export 72
+PASS export 96
+PASS export 32
+PASS export 64
+PASS extended export 128
+PASS extended export 256
+PASS extended export 512
+PASS extended export 1024
+MOD Ignis Lacerator True []
+PASS fire
+PASS ice void precedence
+PASS stroke zero
+PASS glow SVG
+PASS full atlas 160 and pixel equivalence
+PASS oversized atlas rejected
+PASS filter & empty state
+PASS theme mobile layout
+PASS no page errors
+=== preset ===
+PASS preset round-trip, invalid JSON, invalid color, unknown modifier, oversized file, no page errors
+=== audit ===
+PASS export visible without scrolling
+PASS clear selection returns focus to icon
+PASS hidden selection clearly disclosed
+PASS progress has accessible semantics
+PASS oversized export explained before click
+PASS 320px mobile no horizontal overflow
+=== workshop ===
+PASS 160 built-in icons
+PASS curated export independent of filter
+PASS custom icon raster export
+PASS workspace round trip and atomic rejection
+=== studio ===
+PASS studio layer edit, undo/redo, reorder, SVG/PNG/atlas, workspace migration, reopen and palette
+=== quality ===
+PASS zero stroke, transforms + undo/redo, reload recovery, SVG allowlist/rejection, storage removal
+=== release ===
+PASS 160 unfiltered exported SVGs re-import with exact canonical geometry/style
+PASS 9 unsafe/unsupported SVG fixtures rejected
+PASS own exported SVG round trip
+PASS unsupported group rejected atomically
+PASS pending path cannot be silently discarded on Save

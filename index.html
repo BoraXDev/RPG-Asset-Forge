@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG ASSET FORGE - Professional Generator</title>
+
+  <style>:root{--accent: #c8922a;--accent-glow: rgba(200, 146, 42, .45);--bg-dark: #080608;--panel: #0f0d0f;--border: #3a2e1e;--text: #d4c5a9;--health: #cc1a1a;--mana: #1a5fa8;--font-ui: Georgia, "Times New Roman", serif;--btn-grad: linear-gradient(180deg, #2c2018 0%, #0f0d0b 100%);--btn-hover: linear-gradient(180deg, #3d2e1a 0%, #2c2018 100%);--border-radius: 0px;--rarity-common: #3a2e1e;--rarity-common-glow: rgba(58, 46, 30, 0);--rarity-common-inner: rgba(255, 255, 255, .04);--rarity-rare: #2563b0;--rarity-rare-glow: rgba(37, 99, 176, .7);--rarity-rare-inner: rgba(100, 160, 255, .05);--rarity-epic: #7c3aed;--rarity-epic-glow: rgba(124, 58, 237, .7);--rarity-epic-inner: rgba(180, 120, 255, .06);--rarity-legendary: var(--accent);--rarity-legendary-glow: var(--accent-glow);--rarity-legendary-inner: rgba(255, 220, 80, .08)}[data-theme=sci-fi]{--accent: #00f2ff;--accent-glow: rgba(0, 242, 255, .5);--bg-dark: #020b12;--panel: #061826;--border: #0d3b5a;--text: #b6f1ff;--health: #ff0055;--mana: #00d9ff;--font-ui: "Segoe UI", system-ui, sans-serif;--btn-grad: linear-gradient(180deg, #0d3b5a 0%, #061826 100%);--btn-hover: linear-gradient(180deg, #165e8d 0%, #0d3b5a 100%);--border-radius: 4px}body{background-color:var(--bg-dark);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;display:flex;height:100vh;overflow:hidden}.sidebar{width:330px;background:var(--panel);border-right:1px solid var(--border);padding:25px;display:flex;flex-direction:column;gap:15px;z-index:1000;box-shadow:15px 0 50px #000000b3;overflow-y:auto}.logo h1{font-family:var(--font-ui);font-size:1.3rem;color:var(--accent);margin:0;letter-spacing:1px}.logo p{font-size:.6rem;color:#555;text-transform:uppercase;margin:4px 0 0;font-weight:800;letter-spacing:2px}.control-group{display:flex;flex-direction:column;gap:8px}.control-group label{font-size:.65rem;font-weight:800;color:#555;text-transform:uppercase}.toggle-container{display:flex;background:#000;border-radius:4px;padding:3px;gap:2px}.toggle-btn{flex:1;padding:6px;border:none;background:transparent;color:#555;font-size:.65rem;font-weight:700;cursor:pointer;transition:.3s;border-radius:2px}.toggle-btn.active{background:var(--accent);color:#000}.action-btn{padding:12px;border:none;background:#1a1a1a;color:#fff;font-weight:700;cursor:pointer;border:1px solid #333;font-family:var(--font-ui);font-size:.75rem;letter-spacing:1px;transition:.3s}.action-btn:hover{border-color:var(--accent);background:#252525}.action-btn.primary{background:var(--accent);color:#000;border:none;margin-top:15px;box-shadow:0 4px 15px #0000004d}.progress-container{width:100%;background:#000;height:8px;border-radius:4px;overflow:hidden;display:none;margin-top:15px;border:1px solid #222}.progress-bar{width:0%;height:100%;background:var(--accent);transition:width .1s linear}.status-box{margin-top:6px;min-height:2.8em}.status{font-family:Consolas,Courier New,monospace;font-size:.65rem;color:var(--accent);display:block}.workspace{flex:1;overflow-y:auto;padding:40px;display:flex;flex-direction:column;align-items:center;position:relative;background-color:var(--bg-dark);box-shadow:inset 60px 0 120px #00000080,inset -60px 0 120px #00000080}.preview-area{width:100%;max-width:1200px;display:flex;flex-direction:column;gap:70px}.section-header{display:flex;align-items:center;gap:15px;margin-bottom:4px}.section-header h2{font-family:var(--font-ui);font-size:.85rem;margin:0;color:#6a5535;text-transform:uppercase;letter-spacing:4px}.section-header .line{flex:1;height:1px;background:linear-gradient(90deg,#3a2e1e,transparent)}.asset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}.asset-item{background:linear-gradient(170deg,#1a1208,#0d0a06);border:1px solid #2e2214;border-top-color:#3a2e1a;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;border-radius:var(--border-radius);transition:all .25s ease;position:relative;box-shadow:0 2px #000000e6,0 6px 18px #000000b3;cursor:pointer}.asset-item:hover{border-color:var(--accent);transform:translateY(-3px)}.asset-item.selected{border-color:var(--accent);box-shadow:0 0 15px var(--accent-glow)}.icon-plate{width:52px;height:52px;background:linear-gradient(160deg,#050303,#0c0906);border:1px solid #241a0c;display:flex;align-items:center;justify-content:center;position:relative;padding:10px;box-sizing:border-box}.item-label{font-family:Consolas,Courier New,monospace;font-size:.58rem;color:#3d3020;text-align:center;text-transform:uppercase;letter-spacing:.08em}.btn-rpg{padding:11px 24px;font-family:var(--font-ui);font-weight:700;text-transform:uppercase;font-size:.8rem;border:2px solid var(--border);color:var(--text);background:var(--btn-grad);cursor:pointer;transition:.3s}.btn-rpg:hover{background:var(--btn-hover);border-color:var(--accent)}.bar-bg{height:28px;width:100%;background:#000;border:2px solid #2a1a0e;position:relative;overflow:hidden}.bar-fill{height:100%;background:var(--accent);transition:width .3s}.hp .bar-fill{background:var(--health);box-shadow:0 0 15px var(--health)}.mana .bar-fill{background:var(--mana);box-shadow:0 0 15px var(--mana)}.slot{width:62px;height:62px;background:#111;border:2px solid var(--rarity-common);display:flex;align-items:center;justify-content:center}.slot.legendary{border-color:var(--rarity-legendary);box-shadow:0 0 20px var(--rarity-legendary-glow)}.cust-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}.cust-swatch{width:32px;height:22px;border:1px solid #444;cursor:pointer}.cust-slider{flex:1;height:4px}.cust-val{font-family:Consolas,Courier New,monospace;font-size:.6rem;color:var(--accent);min-width:30px;text-align:right}.info-panel{background:#0006;border:1px solid var(--border);padding:10px}.info-row{display:flex;justify-content:space-between;font-size:.6rem;margin-bottom:2px}.info-key{color:#555;text-transform:uppercase}.info-val{color:var(--accent);font-family:Consolas,Courier New,monospace}.catalog-search-wrap{width:100%;max-width:1200px;margin-bottom:30px}.catalog-search{width:100%;padding:12px;background:#000;border:1px solid var(--border);color:var(--accent);font-family:Consolas,Courier New,monospace}.category-filters{display:flex;gap:8px;margin-top:10px}.filter-btn{padding:5px 12px;background:#111;border:1px solid var(--border);color:#555;font-size:.6rem;cursor:pointer}.filter-btn.active{background:var(--accent);color:#000}.mod-badge{position:absolute;top:-5px;right:-5px;width:10px;height:10px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent-glow);z-index:10;pointer-events:auto}.mod-list li{background:#0a0806;padding:6px 10px;border:1px solid var(--border);border-radius:4px;transition:.2s}.mod-list li:hover{border-color:#555;background:#111}.mod-list input[type=checkbox]{accent-color:var(--accent)}
+/* v1.1: readable contrast, full grid, mobile reflow and visible focus. */
+*{box-sizing:border-box}.sidebar{width:340px;flex:0 0 340px}.workspace{min-width:0;padding:28px}.control-group label,.info-key,.logo p,.toggle-btn,.filter-btn{color:#b6a58e}.toggle-btn.active,.filter-btn.active{color:#080608}.item-label{color:#d4c5a9;font-size:.7rem;overflow-wrap:anywhere;line-height:1.35}.asset-item{min-height:125px;width:100%;font:inherit}.asset-grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));width:100%}.icon-plate{width:64px;height:64px;padding:8px}.icon-plate img{display:block;width:42px;height:42px}.category-filters{flex-wrap:wrap}.catalog-search-wrap{margin-bottom:12px}.catalog-search{font-size:.85rem}.filter-btn{font-size:.7rem}.control-group label,.toggle-btn,.status,.info-row,.cust-val{font-size:.75rem}.mod-title{font-size:.8rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px}.mod-option{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:.75rem;cursor:pointer}.mod-dot{width:9px;height:9px;border-radius:50%;flex:none}.mod-option input{accent-color:var(--accent)}.selection-info{max-width:1200px;width:100%;font-size:.82rem;color:var(--text);margin:0 0 14px;padding:10px;border:1px solid var(--border)}#exportScope{width:100%;padding:8px;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:3px}.action-btn:disabled{opacity:.5;cursor:wait}.action-btn[hidden]{display:none}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.empty-state{grid-column:1/-1;padding:20px}.mod-badge{top:8px;right:8px}.preview-area{gap:0}[data-theme=sci-fi] .asset-item{background:linear-gradient(155deg,#0d2940,#06131f);border-color:#184260}[data-theme=sci-fi] .icon-plate{background:#04101b;border-color:#17435f}[data-theme=sci-fi] .item-label,[data-theme=sci-fi] .control-group label,[data-theme=sci-fi] .toggle-btn:not(.active),[data-theme=sci-fi] .filter-btn:not(.active),[data-theme=sci-fi] .logo p,[data-theme=sci-fi] .info-key{color:#b6dce9}@media(max-width:700px){body{display:block;height:auto;overflow:auto}.sidebar{width:100%;padding:18px;gap:10px;border-right:0;box-shadow:none;overflow:visible}.workspace{padding:16px;overflow:visible;box-shadow:none}.asset-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}.action-btn.primary{margin-top:0}.control-group{margin-top:0!important}.asset-item{padding:10px}}
+.cust-slider{accent-color:var(--accent)}
+
+#largeSize{width:100%;padding:8px;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:3px}.help-text{font-size:.76rem;line-height:1.5;overflow-wrap:anywhere;color:var(--text);opacity:.85}.inspector{display:flex;align-items:center;gap:14px;min-height:56px}.inspector img{flex:none;border:1px solid var(--border);background:var(--bg-dark);border-radius:4px}.inspector img[hidden]{display:none}.inspector .action-btn{margin-top:6px;padding:6px 10px}.inspector>div{min-width:0}
+
+.preset-panel{border-top:1px solid var(--border);padding-top:12px}.preset-panel input{width:100%;min-width:0;font-size:.75rem;color:var(--text)}.preset-panel input::file-selector-button{padding:6px;border:1px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer}
+/* v1.4: three-pane workspace, readable controls and independent scrolling. */
+:root{--bg-dark:#101317;--panel:#181d24;--border:#343d48;--text:#e9e7df;--accent:#e8bd73;--font-ui:system-ui,sans-serif;--accent-glow:#e8bd7333;--border-radius:10px}
+[data-theme=sci-fi]{--bg-dark:#0c141d;--panel:#142333;--border:#344a5e;--text:#e0f1ff;--accent:#74d8ed;--accent-glow:#74d8ed33;--font-ui:system-ui,sans-serif}
+.sidebar{width:280px;flex:0 0 280px;box-shadow:none;padding:20px;gap:15px}.workspace{padding:24px;box-shadow:none;align-items:stretch}.export-panel{width:300px;flex:0 0 300px;background:var(--panel);border-left:1px solid var(--border);padding:20px;overflow:auto}.export-panel h2,.library-title{font-size:20px;margin:0 0 12px;font-weight:650}.library-title{font-size:28px;margin-bottom:4px}.library-subtitle{margin:0 0 18px;font-size:14px;color:var(--text);opacity:.8}.inspector{flex-direction:column;align-items:stretch;border-radius:10px;padding:14px;min-height:100px}.inspector img{align-self:center;width:112px;height:112px}.action-btn,.toggle-btn,.filter-btn{border-radius:7px;letter-spacing:0;font-family:system-ui,sans-serif;min-height:36px}.action-btn.primary{margin-top:0;box-shadow:none}.asset-item,[data-theme=sci-fi] .asset-item{background:var(--panel);border:1px solid var(--border);box-shadow:none;border-radius:10px;padding:12px}.asset-item:hover{transform:none}.asset-item.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.icon-plate,[data-theme=sci-fi] .icon-plate{background:var(--bg-dark);border-color:var(--border);border-radius:8px}.item-label{font-family:system-ui,sans-serif;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text)}.asset-grid{gap:12px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.catalog-search{border-radius:8px}.control-group label,.info-key,.logo p,.toggle-btn:not(.active),.filter-btn:not(.active){color:var(--text)}.control-group label,.toggle-btn,.filter-btn{font-size:12px}.export-panel .status-box{min-height:0;margin:0}.export-panel .progress-container{margin:0}.export-panel .control-group{margin-top:0!important}.export-panel select{font:inherit}.export-panel .action-btn{min-height:40px}.export-panel .status{overflow-wrap:anywhere}.export-panel .inspector .action-btn{width:100%}.help-text{opacity:1}.filter-btn:not(.active){background:var(--panel)}
+@media(max-width:1050px){body{display:grid;grid-template-columns:260px minmax(0,1fr);height:auto;overflow:auto}.sidebar{width:auto;overflow:visible;grid-row:1/3}.workspace{overflow:visible}.export-panel{width:auto;grid-column:2;overflow:visible;border-left:0;border-top:1px solid var(--border)}.export-panel .inspector{flex-direction:row;align-items:center}.export-panel .inspector img{width:96px;height:96px}}
+@media(max-width:700px){body{display:flex;flex-direction:column}.sidebar,.workspace,.export-panel{width:100%;flex:auto;padding:16px}.export-panel{order:1}.workspace{order:2}.sidebar{order:0}.asset-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Workshop controls */
+.workshop-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.workshop-toolbar .action-btn{width:auto;margin:0;padding:7px 12px;min-height:36px;font-size:12px}.collection-filter{font-size:13px;display:flex;align-items:center;gap:4px;color:var(--text)}.collection-filter input{accent-color:var(--accent)}.asset-item.in-collection::after{content:"✓";position:absolute;top:6px;left:7px;color:var(--accent);font-weight:700}.asset-item.in-collection{border-left:3px solid var(--accent)}#customDialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;width:min(520px,calc(100% - 24px));padding:24px;max-height:90vh;overflow:auto}#customDialog::backdrop{background:#000b}#customForm{display:grid;gap:9px}#customForm h2{margin:0}#customForm input,#customForm textarea{width:100%;font:inherit;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:9px}#customForm textarea{resize:vertical}#customError{color:#ffab95;margin:0}.dialog-actions{display:flex;gap:8px}.dialog-actions button{flex:1}textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* v2.0 visual workspace */
+#palette,#studioDialog input:not([type=checkbox]):not([type=color]):not([type=range]),#studioDialog select,#studioDialog textarea{width:100%;min-width:0;background:var(--bg-dark);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:8px;font:inherit}#studioDialog{width:min(940px,calc(100% - 24px));max-height:94vh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:22px}#studioDialog::backdrop{background:#000c}#studioForm{display:grid;gap:14px}.studio-header{display:flex;align-items:center;justify-content:space-between;gap:16px}.studio-header h2{margin:4px 0;font-size:26px}.studio-header p{margin:4px 0}.studio-eyebrow{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.12em}.studio-header img{border:1px solid var(--border);border-radius:8px;background:var(--bg-dark)}.studio-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}.studio-board,.studio-inspector{min-width:0;border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:9px}.studio-inspector label,.studio-meta label,.studio-tools label{font-size:13px}.studio-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.studio-tools select{flex:1;width:auto!important}.studio-tools button{padding:8px}.studio-tools input{accent-color:var(--accent)}#studioCanvas{width:min(100%,330px);aspect-ratio:1;align-self:center;background-color:#101317;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:calc(100% / 28) calc(100% / 28);border:1px solid var(--border);border-radius:6px;cursor:crosshair;touch-action:manipulation}#studioLayers{min-height:100px}#studioLayers option{padding:4px}.studio-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.studio-meta label{display:grid;gap:5px}#studioError{color:#ffab95;margin:0;overflow-wrap:anywhere}#studioDialog button:disabled{cursor:not-allowed;opacity:.4}#studioDialog textarea{resize:vertical}.workshop-toolbar .primary{margin:0}@media(max-width:700px){.studio-layout,.studio-meta{grid-template-columns:1fr}#studioDialog{padding:12px}.studio-header h2{font-size:20px}.studio-header img{width:56px;height:56px}.studio-tools button{font-size:12px}}
+</style>
+</head>
+<body data-theme="dark-fantasy">
+
+    <aside class="sidebar" aria-label="Design settings">
+        <div class="logo">
+            <h1>RPG FORGE <span style="font-size: 0.6rem; vertical-align: top; color: #fff; background: #c00; padding: 2px 8px; border-radius: 4px; font-weight: 800;">PRO</span></h1>
+            <p>Ultimate Studio · v2.1.0-rc.4</p>
+            <div class="doc-links" style="margin-top: 8px; font-family: var(--font-ui); font-size: 0.78rem; display: flex; gap: 10px; align-items: center;">
+                <a href="README.md" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px dotted currentColor; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">📄 README</a>
+                <span style="color: var(--text); opacity: 0.4;">•</span>
+                <a href="LICENSE.txt" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; border-bottom: 1px dotted currentColor; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">📜 License</a>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label>Master Theme</label>
+            <div class="toggle-container">
+                <button class="toggle-btn active" id="themeDark">Fantasy</button>
+                <button class="toggle-btn" id="themeSciFi">Sci-Fi</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <label>Export Resolution</label>
+            <div class="toggle-container">
+                <button class="toggle-btn" id="scale1x">1x</button>
+                <button class="toggle-btn" id="scale2x">2x</button>
+                <button class="toggle-btn active" id="scale3x">3x</button>
+                <button class="toggle-btn" id="scale4x">4x</button>
+            </div>
+            <div class="toggle-container" style="margin-top:6px;">
+                <button class="toggle-btn preset-btn" id="preset32" title="32×32px — Unity/Godot standard">32px</button>
+                <button class="toggle-btn preset-btn" id="preset64" title="64×64px — HD game standard">64px</button>
+            </div>
+            <label for="largeSize">Extended resolution</label>
+            <select id="largeSize"><option value="">Standard preset</option><option>128</option><option>256</option><option>512</option><option>1024</option></select>
+            <small class="help-text">Large batches and atlases are limited to protect browser memory.</small>
+        </div>
+
+        <!-- Reality Modifiers Panel Container -->
+        <div id="modPanelContainer"></div>
+
+        <div class="cust-divider"></div>
+        <div class="control-group">
+            <label>Icon Customization</label>
+            <div class="cust-row">
+                <label for="custPrimary">Primary</label>
+                <input type="color" id="custPrimary" class="cust-swatch" value="#b8a880">
+            </div>
+            <div class="cust-row">
+                <label for="custGlow">Glow</label>
+                <input type="range" class="cust-slider" id="custGlow" min="0" max="50" value="0">
+                <span class="cust-val" id="custGlowVal">0</span>
+            </div>
+            <div class="cust-row">
+                <label for="custStroke">Stroke</label>
+                <input type="range" class="cust-slider" id="custStroke" min="0" max="5" step="0.5" value="2">
+                <span class="cust-val" id="custStrokeVal">2px</span>
+            </div>
+        </div>
+
+        <label for="palette" class="help-text">Color palette</label><select id="palette"><option value="">Choose palette</option><option value="forest">Forest · jade</option><option value="ember">Ember · copper</option><option value="arcane">Arcane · violet</option><option value="frost">Frost · ice blue</option><option value="gold">Royal · gold</option><option value="mono">Monochrome · white</option></select><button class="action-btn" id="resetStyle">Reset customization</button>
+        <div class="control-group preset-panel">
+            <label>Reusable design settings</label>
+            <button class="action-btn" id="savePreset" type="button">Save preset (JSON)</button>
+            <label for="loadPreset">Load preset (JSON)</label>
+            <input type="file" id="loadPreset" accept=".json,application/json">
+            <small id="presetStatus" class="help-text" role="status">Save or reuse your theme, color, glow, stroke, size and modifiers.</small>
+        </div>
+        <div class="control-group preset-panel"><label>Portable workspace</label><button class="action-btn" id="saveWorkspace" type="button">Save workspace (JSON)</button><label for="loadWorkspace">Load / replace workspace</label><input type="file" id="loadWorkspace" accept=".json,application/json"><label><input type="checkbox" id="autoSave"> Local recovery (opt-in)</label><small id="recoveryStatus" role="status" class="help-text">Off. Save JSON for portable backups.</small><small id="workspaceStatus" class="help-text" role="status">Save custom icons, collection and design settings before closing.</small></div>
+        <div class="info-panel" id="infoPanel">
+            <div class="info-row"><span class="info-key">Icons</span><span class="info-val" id="infIcons">160</span></div>
+            <div class="info-row"><span class="info-key">Size</span><span class="info-val" id="infSize">72px</span></div>
+        </div>
+    </aside>
+
+    <main class="workspace">
+        <div class="catalog-search-wrap"><h2 class="library-title">Icon library</h2><p class="library-subtitle">Browse, customize and export game-ready icons.</p>
+            <input type="text" id="catalogSearch" aria-label="Search icons" class="catalog-search" placeholder="SEARCH CATALOG...">
+            <div class="workshop-toolbar"><button type="button" class="action-btn primary" id="studioOpen">+ Visual studio</button><button type="button" class="action-btn" id="customOpen">+ Custom icon</button><button type="button" class="action-btn" id="addFiltered">Add visible</button><button type="button" class="action-btn" id="clearCollection">Clear collection</button><label class="collection-filter"><input type="checkbox" id="collectionOnly"> My collection (<span id="collectionCount">0</span>)</label></div>
+            <div class="category-filters" id="categoryFilters">
+                <!-- Dynamically populated from AssetDatabase -->
+            </div>
+        </div>
+        <div class="preview-area" id="mainGrid">
+            <div class="asset-grid" id="assetGrid"><p class="empty-state" role="alert">Starting the icon library… If this message remains, JavaScript did not start. Open the extracted standalone index.html in a modern browser.</p></div>
+        </div>
+    </main>
+    <aside class="export-panel" aria-label="Inspector and export">
+        <h2>Inspector</h2>
+        <div class="selection-info inspector"><img id="selectedPreview" alt="" width="96" height="96" hidden><div><div id="selectionInfo" aria-live="polite">Select an icon to inspect it.</div><div id="selectedMetadata" class="help-text"></div><button id="toggleCollection" class="action-btn" hidden>Add to collection</button><button id="editCustom" class="action-btn" hidden>Edit custom icon</button><button id="removeCustom" class="action-btn" hidden>Remove custom icon</button><button id="clearSelection" class="action-btn" hidden>Clear selection</button></div></div>
+        <h2>Export assets</h2>
+        <div class="control-group" style="margin-top: auto; gap: 10px;">
+            <div class="progress-container" id="pCont" role="progressbar" aria-label="Export progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-bar" id="pBar"></div>
+            </div>
+            <div class="status-box">
+                <span class="status" id="statLabel" role="status" aria-live="polite">Awaiting production...</span>
+                <span class="status" id="statProg" style="font-weight: 700; font-size: 0.8rem;">0%</span>
+            </div>
+            <label for="exportScope">Export scope</label>
+            <select id="exportScope"><option value="filtered">Filtered catalog</option><option value="all">All 160 icons</option><option value="selected">Selected icon</option><option value="collection">My collection</option></select>
+            <small id="exportEstimate" class="help-text" role="status"></small>
+            <button class="action-btn primary" id="btnZip">Export Asset Pack (ZIP)</button>
+            <button class="action-btn" id="btnAtlas">Export Sprite Sheet (Atlas)</button>
+            <button class="action-btn" id="cancelExport" hidden>Cancel export</button>
+        </div>
+
+    </aside>
+
+<dialog id="customDialog" aria-labelledby="customTitle"><form id="customForm"><h2 id="customTitle">Custom icon workshop</h2><p class="help-text">Use your own or authorized artwork. Paste a single absolute SVG path on a 24 × 24 canvas; no SVG tags or relative commands.</p><label for="customId">Unique ID (custom_…)</label><input id="customId" required maxlength="55"><label for="customName">Name</label><input id="customName" required maxlength="64"><label for="customTags">Tags (comma separated)</label><input id="customTags" maxlength="400"><label for="customPath">Path data</label><textarea id="customPath" required maxlength="2048" rows="5"></textarea><small class="help-text">Example: M 4 4 L 20 4 L 20 20 L 4 20 Z. Commands M L H V C S Q T A Z; write each command explicitly.</small><p id="customError" role="alert"></p><div class="dialog-actions"><button type="button" id="customCancel" class="action-btn">Cancel</button><button type="submit" id="customCommit" class="action-btn primary">Save icon</button></div></form></dialog>
+<dialog id="studioDialog" aria-labelledby="studioTitle"><form id="studioForm"><header class="studio-header"><div><span class="studio-eyebrow">RPG FORGE / STUDIO</span><h2 id="studioTitle">Layered icon editor</h2><p class="help-text">Build icons visually on a 24 × 24 grid. Add shapes or click points to draw a path.</p></div><img id="studioPreview" width="72" height="72" alt="Export preview"></header><div class="studio-layout"><section class="studio-board"><svg id="studioCanvas" viewBox="-2 -2 28 28" aria-label="Drawing canvas"></svg><div class="studio-tools"><label for="studioShape">Shape</label><select id="studioShape"><option>rectangle</option><option>diamond</option><option>circle</option><option>triangle</option><option>line</option><option>cross</option></select><button type="button" class="action-btn" id="studioAdd">Add shape</button></div><div class="studio-tools"><label><input type="checkbox" id="studioClosePath" checked> Close path</label><button type="button" class="action-btn" id="studioFinish">Finish drawing</button><button type="button" class="action-btn" id="studioClearPoints">Clear points</button></div><p id="studioLayerCount" class="help-text" role="status"></p></section><section class="studio-inspector"><label for="studioLayers">Layers (bottom → top)</label><select size="4" id="studioLayers"></select><div class="studio-tools"><button type="button" class="action-btn" id="studioUp">Move earlier</button><button type="button" class="action-btn" id="studioDown">Move later</button><button type="button" class="action-btn" id="studioRemove">Remove</button></div><div class="studio-tools"><button type="button" class="action-btn" id="studioUndo">Undo</button><button type="button" class="action-btn" id="studioRedo">Redo</button></div><div class="studio-tools"><label for="studioColor">Layer color</label><input type="color" id="studioColor" value="#b8a880"><label><input type="checkbox" id="studioInherit"> Theme color</label><label><input type="checkbox" id="studioFill"> Fill</label></div><label for="studioStroke">Stroke width (0–5)</label><input type="range" id="studioStroke" min="0" max="5" step="0.5"><label for="studioPath">Path coordinates (advanced / keyboard)</label><textarea id="studioPath" rows="3" maxlength="2048"></textarea><button type="button" class="action-btn" id="studioApplyPath">Apply path</button><label for="studioCoordinate">Path point / curve control coordinate</label><select id="studioCoordinate"></select><label for="studioCoordinateValue">New coordinate (−128 to 128)</label><input id="studioCoordinateValue" type="number" step="any"><button type="button" class="action-btn" id="studioCoordinateApply">Update coordinate</button><div class="studio-meta"><label>Move X<input id="studioDx" type="number" step="0.5" value="0"></label><label>Move Y<input id="studioDy" type="number" step="0.5" value="0"></label><label>Scale<input id="studioScale" type="number" min="0.1" max="8" step="0.1" value="1"></label></div><button type="button" class="action-btn" id="studioTransform">Transform layer</button><label for="studioSvgImport">Import SVG paths (limited format)</label><input type="file" id="studioSvgImport" accept=".svg,image/svg+xml"></section></div><div class="studio-meta"><label>Unique ID<input id="studioId" required maxlength="55"></label><label>Name<input id="studioName" required maxlength="64"></label><label>Tags<input id="studioTags" maxlength="400"></label></div><p id="studioError" role="alert"></p><div class="dialog-actions"><button type="button" class="action-btn" id="studioCancel">Cancel</button><button type="submit" class="action-btn primary" id="studioCommit">Save layered icon</button></div></form></dialog>
+<script>
+// Recovered from VERIFIED_FINAL. Original icon geometry and mod rules.
+const assets = [
+  {
+    "id": "sword_elegant",
+    "n": "sword_elegant",
+    "name": "Elegant Sword",
+    "category": "Weapon",
+    "tags": [
+      "melee",
+      "blade",
+      "steel"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 L15,6 L14,16 L18,16 L18,18 L13,18 L13,22 L11,22 L11,18 L6,18 L6,16 L10,16 L9,6 Z"
+  },
+  {
+    "id": "axe_clean",
+    "n": "axe_clean",
+    "name": "Battle Axe",
+    "category": "Weapon",
+    "tags": [
+      "melee",
+      "axe"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M11,2 L13,2 L13,22 L11,22 L11,2 Z M13,5 L17,5 C21,5 21,17 17,17 L13,17 Z"
+  },
+  {
+    "id": "dagger_minimal",
+    "n": "dagger_minimal",
+    "name": "Assassin Dagger",
+    "category": "Weapon",
+    "tags": [
+      "melee",
+      "dagger"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 L15,8 L14,15 L17,15 L17,17 L13,17 L13,22 L11,22 L11,17 L7,17 L7,15 L10,15 L9,8 Z"
+  },
+  {
+    "id": "bow_simple",
+    "n": "bow_simple",
+    "name": "Longbow",
+    "category": "Weapon",
+    "tags": [
+      "ranged",
+      "bow"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M10,2 C6,2 6,22 10,22 L12,22 C8,22 8,2 12,2 Z M10,2 L10,22 M10,12 L19,12"
+  },
+  {
+    "id": "spear_minimal",
+    "n": "spear_minimal",
+    "name": "War Spear",
+    "category": "Weapon",
+    "tags": [
+      "melee",
+      "spear"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M11,8 L13,8 L13,22 L11,22 Z M12,2 L16,9 L12,8 L8,9 Z"
+  },
+  {
+    "id": "hammer_minimal",
+    "n": "hammer_minimal",
+    "name": "War Hammer",
+    "category": "Weapon",
+    "tags": [
+      "melee",
+      "hammer"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M11,10 L13,10 L13,22 L11,22 Z M4,4 L20,4 L20,10 L4,10 Z"
+  },
+  {
+    "id": "staff_orb",
+    "n": "staff_orb",
+    "name": "Magic Staff",
+    "category": "Weapon",
+    "tags": [
+      "magic",
+      "staff"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M11,11 L13,11 L13,22 L11,22 Z M12,1 A5,5 0 1,0 12,11 A5,5 0 1,0 12,1 Z"
+  },
+  {
+    "id": "shield_kite",
+    "n": "shield_kite",
+    "name": "Kite Shield",
+    "category": "Defense",
+    "tags": [
+      "armor",
+      "shield"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 L4,6 L4,13 C4,19 8,22 12,23 C16,22 20,19 20,13 L20,6 Z"
+  },
+  {
+    "id": "helmet_knight",
+    "n": "helmet_knight",
+    "name": "Knight Helm",
+    "category": "Defense",
+    "tags": [
+      "armor",
+      "head"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 C7,2 4,5 4,11 L4,17 C4,21 12,23 12,23 C12,23 20,21 20,17 L20,11 C20,5 17,2 12,2 Z M7,10 L17,10 L17,14 L7,14 Z"
+  },
+  {
+    "id": "chestplate_minimal",
+    "n": "chestplate_minimal",
+    "name": "Knight Plate",
+    "category": "Defense",
+    "tags": [
+      "armor",
+      "body"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,3 L7,3 L5,6 L5,14 C5,18 8,21 12,22 C16,21 19,18 19,14 L19,6 L17,3 Z"
+  },
+  {
+    "id": "boots_clean",
+    "n": "boots_clean",
+    "name": "Leather Boots",
+    "category": "Defense",
+    "tags": [
+      "armor",
+      "feet"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,18 L4,20 L18,20 L18,17 C18,14 13,14 13,12 L13,4 L7,4 L7,12 C7,14 4,14 4,17 Z"
+  },
+  {
+    "id": "potion_health",
+    "n": "potion_health",
+    "name": "Health Potion",
+    "category": "Consumable",
+    "tags": [
+      "magic",
+      "restoration"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M10,2 L14,2 L14,5 L17,5 L17,8 C20,8 21,11 21,15 C21,19 17,22 12,22 C7,22 3,19 3,15 C3,11 4,8 7,8 L7,5 L10,5 Z M5,15 C5,19 8,20 12,20 C16,20 19,19 19,15 L5,15 Z"
+  },
+  {
+    "id": "potion_mana",
+    "n": "potion_mana",
+    "name": "Mana Potion",
+    "category": "Consumable",
+    "tags": [
+      "magic",
+      "mana"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M10,2 L14,2 L14,4 L20,10 L12,22 L4,10 L10,4 Z M7,14 L17,14 L14,19 L10,19 Z"
+  },
+  {
+    "id": "food_bread",
+    "n": "food_bread",
+    "name": "Field Rations",
+    "category": "Consumable",
+    "tags": [
+      "food",
+      "organic"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,15 L20,15 C22,15 22,7 19,7 L5,7 C2,7 2,15 4,15 Z M8,7 L6,3 M13,7 L11,3 M18,7 L16,3"
+  },
+  {
+    "id": "scroll_minimal",
+    "n": "scroll_minimal",
+    "name": "Magic Scroll",
+    "category": "Consumable",
+    "tags": [
+      "magic",
+      "utility"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M6,2 L18,2 C20,2 20,6 18,6 L6,6 C4,6 4,2 6,2 Z M6,18 L18,18 C20,18 20,22 18,22 L6,22 C4,22 4,18 6,18 Z M6,6 L6,18 M18,6 L18,18 M9,10 L15,10 M9,14 L13,14"
+  },
+  {
+    "id": "coin_clean",
+    "n": "coin_clean",
+    "name": "Gold Coin",
+    "category": "Valuable",
+    "tags": [
+      "currency",
+      "treasure"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 A10,10 0 1,1 12,22 A10,10 0 1,1 12,2 Z M12,7 A5,5 0 1,0 12,17 A5,5 0 1,0 12,7 Z"
+  },
+  {
+    "id": "gem_prism",
+    "n": "gem_prism",
+    "name": "Diamond Gem",
+    "category": "Valuable",
+    "tags": [
+      "treasure",
+      "jewel"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M8,3 L16,3 L21,9 L12,21 L3,9 Z M8,3 L12,9 L16,3 M3,9 L21,9 M12,9 L12,21 M3,9 L8,3 M21,9 L16,3"
+  },
+  {
+    "id": "chest_minimal",
+    "n": "chest_minimal",
+    "name": "Iron Chest",
+    "category": "Valuable",
+    "tags": [
+      "treasure",
+      "storage"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,6 L20,6 L20,20 L4,20 Z M4,12 L20,12 M10,12 L10,16 L14,16 L14,12 Z"
+  },
+  {
+    "id": "key_simple",
+    "n": "key_simple",
+    "name": "Medieval Key",
+    "category": "Valuable",
+    "tags": [
+      "utility",
+      "lock"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 A4,4 0 1,0 12,10 A4,4 0 1,0 12,2 Z M11,10 L13,10 L13,22 L11,22 Z M13,17 L17,17 L17,19 L13,19 Z M13,20 L16,20 L16,22 L13,22 Z"
+  },
+  {
+    "id": "ring_minimal",
+    "n": "ring_minimal",
+    "name": "Magic Ring",
+    "category": "Misc",
+    "tags": [
+      "jewelry",
+      "magic"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,7 A7,7 0 1,1 12,21 A7,7 0 1,1 12,7 Z M12,10 A4,4 0 1,0 12,18 A4,4 0 1,0 12,10 Z M12,2 L15,5 L12,8 L9,5 Z"
+  },
+  {
+    "id": "fire_minimal",
+    "n": "fire_minimal",
+    "name": "Fire Elemental",
+    "category": "Misc",
+    "tags": [
+      "magic",
+      "element"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 C12,6 7,9 7,14 C7,18 9,22 12,22 C15,22 17,18 17,14 C17,9 12,6 12,2 Z M12,10 C12,13 10,14 10,17 C10,20 11,21 12,21 C13,21 14,20 14,17 C14,14 12,13 12,10 Z"
+  },
+  {
+    "id": "ice_crystal",
+    "n": "ice_crystal",
+    "name": "Ice Elemental",
+    "category": "Misc",
+    "tags": [
+      "magic",
+      "element"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 L19,6 L22,12 L19,18 L12,22 L5,18 L2,12 L5,6 Z M12,2 L12,22 M2,12 L22,12 M5,6 L19,18 M5,18 L19,6"
+  },
+  {
+    "id": "lightning_minimal",
+    "n": "lightning_minimal",
+    "name": "Lightning Bolt",
+    "category": "Misc",
+    "tags": [
+      "magic",
+      "element"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M15,2 L7,13 L12,13 L9,22 L17,11 L12,11 Z"
+  },
+  {
+    "id": "orb_magic",
+    "n": "orb_magic",
+    "name": "Magic Orb",
+    "category": "Misc",
+    "tags": [
+      "magic",
+      "orb"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 A10,10 0 1,1 12,22 A10,10 0 1,1 12,2 Z M7,10 C7,14 10,17 14,17 M16,8 C16,8 15,10 12,10 C9,10 8,8 8,8"
+  },
+  {
+    "id": "skull_minimal",
+    "n": "skull_minimal",
+    "name": "Death Skull",
+    "category": "Misc",
+    "tags": [
+      "death",
+      "creature"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 C8,2 5,5 5,10 C5,14 7,16 9,18 L9,22 L15,22 L15,18 C17,16 19,14 19,10 C19,5 16,2 12,2 Z M8,10 A2,2 0 1,0 8,14 A2,2 0 1,0 8,10 Z M16,10 A2,2 0 1,0 16,14 A2,2 0 1,0 16,10 Z"
+  },
+  {
+    "id": "crossbow_simple",
+    "n": "crossbow_simple",
+    "name": "Crossbow",
+    "category": "Weapon",
+    "tags": [
+      "ranged",
+      "mechanical"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,10 L20,10 M12,4 L12,18 M8,8 C8,8 10,6 12,6 C14,6 16,8 16,8 M12,18 L12,22 L16,22 L16,18 Z"
+  },
+  {
+    "id": "dual_daggers",
+    "n": "dual_daggers",
+    "name": "Dual Daggers",
+    "category": "Weapon",
+    "tags": [
+      "melee",
+      "assassin"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,4 L8,8 L7,16 L3,16 L2,8 Z M20,4 L16,8 L17,16 L21,16 L22,8 Z"
+  },
+  {
+    "id": "greatsword_heavy",
+    "n": "greatsword_heavy",
+    "name": "Greatsword",
+    "category": "Weapon",
+    "tags": [
+      "melee",
+      "heavy"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 L16,6 L16,15 L20,15 L20,17 L13,17 L13,22 L11,22 L11,17 L4,17 L4,15 L8,15 L8,6 Z"
+  },
+  {
+    "id": "mace_spiked",
+    "n": "mace_spiked",
+    "name": "Spiked Mace",
+    "category": "Weapon",
+    "tags": [
+      "melee",
+      "mace"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M11,12 L13,12 L13,22 L11,22 Z M12,2 L12,12 M7,7 L17,7 M12,2 L7,7 L12,12 L17,7 Z"
+  },
+  {
+    "id": "wand_magic",
+    "n": "wand_magic",
+    "name": "Magic Wand",
+    "category": "Weapon",
+    "tags": [
+      "magic",
+      "wand"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M16,4 L18,6 L8,16 L6,14 Z M18,6 L21,3"
+  },
+  {
+    "id": "gloves_leather",
+    "n": "gloves_leather",
+    "name": "Leather Gloves",
+    "category": "Defense",
+    "tags": [
+      "armor",
+      "hands"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M5,10 L5,22 L10,22 L10,18 L14,18 L14,22 L19,22 L19,10 C19,7 16,5 12,5 C8,5 5,7 5,10 Z"
+  },
+  {
+    "id": "shoulder_plate",
+    "n": "shoulder_plate",
+    "name": "Shoulder Plate",
+    "category": "Defense",
+    "tags": [
+      "armor",
+      "shoulder"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M5,6 L19,6 L21,12 L12,16 L3,12 Z M12,6 L12,16"
+  },
+  {
+    "id": "belt_buckle",
+    "n": "belt_buckle",
+    "name": "Heavy Belt",
+    "category": "Defense",
+    "tags": [
+      "armor",
+      "waist"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M2,10 L22,10 L22,14 L2,14 Z M10,8 L14,8 L14,16 L10,16 Z"
+  },
+  {
+    "id": "amulet_gem",
+    "n": "amulet_gem",
+    "name": "Magic Amulet",
+    "category": "Defense",
+    "tags": [
+      "accessory",
+      "jewelry"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,14 A4,4 0 1,1 12,22 A4,4 0 1,1 12,14 Z M6,4 L10,14 M18,4 L14,14"
+  },
+  {
+    "id": "shield_heavy",
+    "n": "shield_heavy",
+    "name": "Heavy Shield",
+    "category": "Defense",
+    "tags": [
+      "armor",
+      "shield"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 L4,4 L4,20 L12,22 L20,20 L20,4 Z M4,12 L20,12 M12,4 L12,20"
+  },
+  {
+    "id": "bag_inventory",
+    "n": "bag_inventory",
+    "name": "Inventory Bag",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "storage"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M6,8 L18,8 L20,20 L4,20 Z M8,8 C8,4 16,4 16,8"
+  },
+  {
+    "id": "skill_icon",
+    "n": "skill_icon",
+    "name": "Skill Node",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "talent"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,4 L20,4 L20,20 L4,20 Z M8,8 L16,16 M16,8 L8,16"
+  },
+  {
+    "id": "map_scroll",
+    "n": "map_scroll",
+    "name": "World Map",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "navigation"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,4 L10,6 L14,4 L20,6 L20,20 L14,18 L10,20 L4,18 Z M10,6 L10,20 M14,4 L14,18"
+  },
+  {
+    "id": "compass_needle",
+    "n": "compass_needle",
+    "name": "Compass",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "navigation"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 A10,10 0 1,1 12,22 A10,10 0 1,1 12,2 Z M12,7 L14,12 L12,17 L10,12 Z"
+  },
+  {
+    "id": "quest_mark",
+    "n": "quest_mark",
+    "name": "Quest Mark",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "quest"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 A10,10 0 1,1 12,22 A10,10 0 1,1 12,2 Z M12,6 L12,14 M12,18 L12,18.5"
+  },
+  {
+    "id": "lock_closed",
+    "n": "lock_closed",
+    "name": "Locked",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "security"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M7,10 L17,10 L17,20 L7,20 Z M9,10 C9,6 15,6 15,10"
+  },
+  {
+    "id": "lock_open",
+    "n": "lock_open",
+    "name": "Unlocked",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "security"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M7,10 L17,10 L17,20 L7,20 Z M9,10 C9,6 13,6 13,8"
+  },
+  {
+    "id": "checkmark_ui",
+    "n": "checkmark_ui",
+    "name": "Success",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "status"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,12 L10,18 L20,6"
+  },
+  {
+    "id": "xmark_ui",
+    "n": "xmark_ui",
+    "name": "Cancel",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "status"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M6,6 L18,18 M18,6 L6,18"
+  },
+  {
+    "id": "settings_gear",
+    "n": "settings_gear",
+    "name": "Settings",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "config"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 A10,10 0 1,1 12,22 A10,10 0 1,1 12,2 Z M12,9 A3,3 0 1,0 12,15 A3,3 0 1,0 12,9 Z"
+  },
+  {
+    "id": "status_poison",
+    "n": "status_poison",
+    "name": "Poison",
+    "category": "Status",
+    "tags": [
+      "combat",
+      "debuff"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,4 C12,4 6,10 6,14 C6,18 18,18 18,14 C18,10 12,4 12,4 Z M10,14 L14,14"
+  },
+  {
+    "id": "status_bleed",
+    "n": "status_bleed",
+    "name": "Bleed",
+    "category": "Status",
+    "tags": [
+      "combat",
+      "debuff"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,6 C12,6 8,11 8,15 C8,19 16,19 16,15 C16,11 12,6 12,6 Z M12,2 L12,4"
+  },
+  {
+    "id": "status_stun",
+    "n": "status_stun",
+    "name": "Stun",
+    "category": "Status",
+    "tags": [
+      "combat",
+      "debuff"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 L14,8 L20,8 L15,12 L17,18 L12,14 L7,18 L9,12 L4,8 L10,8 Z"
+  },
+  {
+    "id": "status_shield_up",
+    "n": "status_shield_up",
+    "name": "Shield Up",
+    "category": "Status",
+    "tags": [
+      "combat",
+      "buff"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,4 L6,8 L6,14 C6,18 12,20 12,20 C12,20 18,18 18,14 L18,8 Z M9,12 L15,12"
+  },
+  {
+    "id": "status_slash",
+    "n": "status_slash",
+    "name": "Slash",
+    "category": "Status",
+    "tags": [
+      "combat",
+      "attack"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,20 L20,4 M4,14 L14,4 M10,20 L20,10"
+  },
+  {
+    "id": "status_target",
+    "n": "status_target",
+    "name": "Target",
+    "category": "Status",
+    "tags": [
+      "combat",
+      "ui"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 A10,10 0 1,1 12,22 A10,10 0 1,1 12,2 Z M12,8 A4,4 0 1,0 12,16 A4,4 0 1,0 12,8 Z M12,2 L12,22 M2,12 L22,12"
+  },
+  {
+    "id": "status_explosion",
+    "n": "status_explosion",
+    "name": "Explosion",
+    "category": "Status",
+    "tags": [
+      "combat",
+      "magic"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 L14,7 L20,5 L17,11 L22,14 L16,16 L14,22 L12,17 L10,22 L8,16 L2,14 L7,11 L4,5 L10,7 Z"
+  },
+  {
+    "id": "status_aura",
+    "n": "status_aura",
+    "name": "Aura",
+    "category": "Status",
+    "tags": [
+      "combat",
+      "magic"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 A10,10 0 1,1 12,22 A10,10 0 1,1 12,2 Z M12,6 A6,6 0 1,1 12,18 A6,6 0 1,1 12,6 Z"
+  },
+  {
+    "id": "status_curse",
+    "n": "status_curse",
+    "name": "Curse",
+    "category": "Status",
+    "tags": [
+      "combat",
+      "magic"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,4 L20,20 M20,4 L4,20 M12,2 L12,22 M2,12 L22,12"
+  },
+  {
+    "id": "status_heal",
+    "n": "status_heal",
+    "name": "Heal",
+    "category": "Status",
+    "tags": [
+      "combat",
+      "magic"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,4 L12,20 M4,12 L20,12 M6,6 L18,18 M18,6 L6,18"
+  },
+  {
+    "id": "magic_symbol",
+    "n": "magic_symbol",
+    "name": "Mysterious Symbol",
+    "category": "Magic",
+    "tags": [
+      "magic",
+      "ancient"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 L20,18 L4,18 Z M12,8 A4,4 0 1,0 12,16 A4,4 0 1,0 12,8 Z"
+  },
+  {
+    "id": "magic_rune",
+    "n": "magic_rune",
+    "name": "Rune Stone",
+    "category": "Magic",
+    "tags": [
+      "magic",
+      "ancient"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M5,3 L19,3 L19,21 L5,21 Z M10,7 L14,12 L10,17"
+  },
+  {
+    "id": "magic_circle",
+    "n": "magic_circle",
+    "name": "Magic Circle",
+    "category": "Magic",
+    "tags": [
+      "magic",
+      "spell"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 A10,10 0 1,1 12,22 A10,10 0 1,1 12,2 Z M12,2 L20,18 L4,18 Z"
+  },
+  {
+    "id": "magic_wave",
+    "n": "magic_wave",
+    "name": "Energy Wave",
+    "category": "Magic",
+    "tags": [
+      "magic",
+      "energy"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M2,12 C6,8 10,16 14,12 C18,8 22,16 22,16 M2,8 C6,4 10,12 14,8 C18,4 22,12 22,12"
+  },
+  {
+    "id": "magic_portal",
+    "n": "magic_portal",
+    "name": "Portal",
+    "category": "Magic",
+    "tags": [
+      "magic",
+      "ancient"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 A10,10 0 1,1 12,22 A10,10 0 1,1 12,2 Z M12,5 A7,7 0 1,0 12,19 A7,7 0 1,0 12,5 Z M12,8 A4,4 0 1,0 12,16 A4,4 0 1,0 12,8 Z"
+  },
+  {
+    "id": "ui_arrow_up",
+    "n": "ui_arrow_up",
+    "name": "Arrow Up",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "navigation"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,4 L12,20 M5,11 L12,4 L19,11"
+  },
+  {
+    "id": "ui_plus",
+    "n": "ui_plus",
+    "name": "Plus / Add",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "math"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,5 L12,19 M5,12 L19,12"
+  },
+  {
+    "id": "ui_minus",
+    "n": "ui_minus",
+    "name": "Minus / Sub",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "math"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M5,12 L19,12"
+  },
+  {
+    "id": "ui_info",
+    "n": "ui_info",
+    "name": "Information",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "status"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,10 L12,18 M12,6 L12,6.5 M12,2 A10,10 0 1,1 12,22 A10,10 0 1,1 12,2 Z"
+  },
+  {
+    "id": "ui_warning",
+    "n": "ui_warning",
+    "name": "Warning",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "status"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,3 L2,21 L22,21 Z M12,9 L12,15 M12,18 L12,18.5"
+  },
+  {
+    "id": "ui_chat",
+    "n": "ui_chat",
+    "name": "Chat / Message",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "social"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,4 L20,4 L20,16 L12,16 L8,20 L8,16 L4,16 Z"
+  },
+  {
+    "id": "val_gold_stack",
+    "n": "val_gold_stack",
+    "name": "Gold Stack",
+    "category": "Valuable",
+    "tags": [
+      "currency",
+      "treasure"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M4,18 L20,18 L20,21 L4,21 Z M4,13 L20,13 L20,16 L4,16 Z M4,8 L20,8 L20,11 L4,11 Z"
+  },
+  {
+    "id": "misc_star",
+    "n": "misc_star",
+    "name": "Favorite Star",
+    "category": "Misc",
+    "tags": [
+      "rating",
+      "special"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M12,2 L15,8 L22,9 L17,14 L18,21 L12,18 L6,21 L7,14 L2,9 L9,8 Z"
+  },
+  {
+    "id": "misc_flag",
+    "n": "misc_flag",
+    "name": "Objective Flag",
+    "category": "Misc",
+    "tags": [
+      "goal",
+      "point"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M5,2 L5,22 M5,4 L19,9 L5,14"
+  },
+  {
+    "id": "ui_refresh",
+    "n": "ui_refresh",
+    "name": "Refresh / Reload",
+    "category": "UI Core",
+    "tags": [
+      "ui",
+      "action"
+    ],
+    "pack": "Professional",
+    "style": "Outline",
+    "p": "M20,12 A8,8 0 1,1 18,7 M20,4 L20,12 L12,12"
+  },
+  {
+    "id": "dlc_pickaxe",
+    "n": "pickaxe",
+    "name": "Prospector Pickaxe",
+    "category": "Artisan: Gathering",
+    "tags": [
+      "tool",
+      "mining",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M14.5,10.5 L21,4 L20,3 L13.5,9.5 M17,6 C13,4 7,4 3,8 C3,8 7,7 10,10 C13,13 12,17 12,17 C16,13 16,7 18,6"
+  },
+  {
+    "id": "dlc_ore_iron",
+    "n": "mining_ore_iron",
+    "name": "Raw Iron Ore",
+    "category": "Artisan: Gathering",
+    "tags": [
+      "material",
+      "mining",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M12,4 L16,6 L19,10 L20,15 L16,20 L8,20 L4,15 L5,10 L8,6 Z M8,10 L12,8 L16,12 M10,16 L14,14"
+  },
+  {
+    "id": "dlc_ore_gold",
+    "n": "mining_ore_gold",
+    "name": "Raw Gold Ore",
+    "category": "Artisan: Gathering",
+    "tags": [
+      "material",
+      "mining",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M12,2 L15,5 L19,4 L18,8 L22,11 L18,14 L19,18 L15,17 L12,20 L9,17 L5,18 L6,14 L2,11 L6,8 L5,4 L9,5 Z M10,10 L14,14 M14,10 L10,14"
+  },
+  {
+    "id": "dlc_ore_coal",
+    "n": "mining_ore_coal",
+    "name": "Lump of Coal",
+    "category": "Artisan: Gathering",
+    "tags": [
+      "material",
+      "fuel",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M7,7 L11,5 L16,6 L19,10 L17,15 L13,18 L8,17 L5,13 Z M9,10 L12,11 L14,9 M11,14 L14,13"
+  },
+  {
+    "id": "dlc_log",
+    "n": "wood_log",
+    "name": "Sturdy Log",
+    "category": "Artisan: Gathering",
+    "tags": [
+      "material",
+      "wood",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M6,18 C6,15 8,13 12,13 C16,13 18,15 18,18 L18,20 L6,20 Z M12,2 C7,2 4,5 4,10 L4,18 L20,18 L20,10 C20,5 17,2 12,2 Z M12,5 A3,3 0 1,0 12,11 A3,3 0 1,0 12,5 Z"
+  },
+  {
+    "id": "dlc_stone",
+    "n": "stone_chunk",
+    "name": "Jagged Stone",
+    "category": "Artisan: Gathering",
+    "tags": [
+      "material",
+      "stone",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M4,15 L8,6 L16,4 L20,10 L18,20 L6,18 Z M8,6 L12,12 L16,4 M6,18 L12,12 L18,20"
+  },
+  {
+    "id": "dlc_herb_green",
+    "n": "herb_green",
+    "name": "Life Leaf",
+    "category": "Artisan: Gathering",
+    "tags": [
+      "material",
+      "alchemy",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M12,22 C12,22 4,18 4,10 C4,4 12,2 12,2 C12,2 20,4 20,10 C20,18 12,22 12,22 Z M12,6 L12,18 M8,10 L12,14 L16,10"
+  },
+  {
+    "id": "dlc_herb_red",
+    "n": "herb_red",
+    "name": "Blood Blossom",
+    "category": "Artisan: Gathering",
+    "tags": [
+      "material",
+      "alchemy",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M12,2 L15,8 L21,9 L17,14 L18,21 L12,17 L6,21 L7,14 L3,9 L9,8 Z M12,8 L12,17 M9,11 L15,11"
+  },
+  {
+    "id": "dlc_leather",
+    "n": "leather_hide",
+    "name": "Treated Hide",
+    "category": "Artisan: Gathering",
+    "tags": [
+      "material",
+      "leather",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M6,2 L18,2 L21,6 L21,18 L18,22 L6,22 L3,18 L3,6 Z M6,6 L18,6 M6,11 L18,11 M6,16 L18,16"
+  },
+  {
+    "id": "dlc_berries",
+    "n": "berries_cluster",
+    "name": "Wild Berries",
+    "category": "Artisan: Gathering",
+    "tags": [
+      "food",
+      "foraging",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M12,6 A4,4 0 1,0 12,14 A4,4 0 1,0 12,6 Z M7,13 A3,3 0 1,0 7,19 A3,3 0 1,0 7,13 Z M17,13 A3,3 0 1,0 17,19 A3,3 0 1,0 17,13 Z M12,2 L12,6"
+  },
+  {
+    "id": "artisan_anvil",
+    "n": "artisan_anvil",
+    "name": "Blacksmith Anvil",
+    "category": "Artisan: Crafting",
+    "tags": [
+      "tool",
+      "crafting",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M4,14 L20,14 L20,17 L4,17 Z M7,11 L17,11 L17,14 L7,14 Z M9,8 L15,8 L17,11 L7,11 Z M10,17 L10,20 L14,20 L14,17"
+  },
+  {
+    "id": "artisan_forge_fire",
+    "n": "artisan_forge_fire",
+    "name": "Forge Fire",
+    "category": "Artisan: Crafting",
+    "tags": [
+      "tool",
+      "fire",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M4,20 L20,20 L20,14 L4,14 Z M8,14 L8,8 M16,14 L16,8 M8,8 L16,8 M12,14 C12,10 9,8 10,4 C10,4 12,6 14,4 C15,8 12,10 12,14"
+  },
+  {
+    "id": "artisan_workbench",
+    "n": "artisan_workbench",
+    "name": "Craftsman Workbench",
+    "category": "Artisan: Crafting",
+    "tags": [
+      "tool",
+      "workshop",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M2,8 L22,8 L22,12 L2,12 Z M5,12 L5,22 M19,12 L19,22 M2,8 L4,4 L20,4 L22,8 M8,4 L8,8 M16,4 L16,8"
+  },
+  {
+    "id": "artisan_hammer_blacksmith",
+    "n": "artisan_hammer_blacksmith",
+    "name": "Blacksmith Hammer",
+    "category": "Artisan: Crafting",
+    "tags": [
+      "tool",
+      "melee",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M14,10 L18,6 L20,8 L16,12 Z M6,14 L14,10 L16,12 L8,16 Z M4,18 L8,16 L6,20 Z"
+  },
+  {
+    "id": "artisan_tongs",
+    "n": "artisan_tongs",
+    "name": "Blacksmith Tongs",
+    "category": "Artisan: Crafting",
+    "tags": [
+      "tool",
+      "crafting",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M8,2 L8,14 C8,18 4,20 4,20 M16,2 L16,14 C16,18 20,20 20,20 M8,8 L16,8 M8,6 C8,6 10,8 12,8 C14,8 16,6 16,6"
+  },
+  {
+    "id": "artisan_saw",
+    "n": "artisan_saw",
+    "name": "Carpenter Saw",
+    "category": "Artisan: Crafting",
+    "tags": [
+      "tool",
+      "wood",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M3,8 L19,8 L21,12 L19,12 L3,12 Z M6,8 L6,5 M10,8 L10,5 M14,8 L14,5 M18,8 L18,5 M3,12 L3,18 L6,18"
+  },
+  {
+    "id": "artisan_chisel",
+    "n": "artisan_chisel",
+    "name": "Stone Chisel",
+    "category": "Artisan: Crafting",
+    "tags": [
+      "tool",
+      "stone",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M10,2 L14,2 L14,6 L16,6 L16,8 L14,8 L14,20 L10,20 L10,8 L8,8 L8,6 L10,6 Z M10,14 L14,14"
+  },
+  {
+    "id": "artisan_furnace",
+    "n": "artisan_furnace",
+    "name": "Smelting Furnace",
+    "category": "Artisan: Crafting",
+    "tags": [
+      "tool",
+      "fire",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M4,6 L20,6 L20,20 L4,20 Z M4,10 L20,10 M8,6 L8,2 M16,6 L16,2 M8,14 C8,14 10,12 12,14 C14,16 16,14 16,14"
+  },
+  {
+    "id": "artisan_sewing_kit",
+    "n": "artisan_sewing_kit",
+    "name": "Sewing Kit",
+    "category": "Artisan: Crafting",
+    "tags": [
+      "tool",
+      "leather",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M12,3 A2,2 0 1,0 12,7 A2,2 0 1,0 12,3 Z M12,7 L12,19 M10,10 L14,10 M10,14 L14,14 M11,19 L13,22 M9,19 L15,19"
+  },
+  {
+    "id": "artisan_iron_ingot",
+    "n": "artisan_iron_ingot",
+    "name": "Iron Ingot",
+    "category": "Artisan: Crafting",
+    "tags": [
+      "material",
+      "metal",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M4,9 L8,6 L20,6 L20,15 L16,18 L4,18 Z M4,9 L16,9 L20,6 M16,9 L16,18 M4,9 L4,18 M8,6 L8,9"
+  },
+  {
+    "id": "artisan_antidote_flask",
+    "n": "artisan_antidote_flask",
+    "name": "Antidote Flask",
+    "category": "Artisan: Alchemy",
+    "tags": [
+      "consumable",
+      "cure",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M10,2 L14,2 L14,5 L17,8 L17,17 C17,19 15,21 12,21 C9,21 7,19 7,17 L7,8 L10,5 Z M9,13 L15,13 M11,10 L13,10 M12,13 L12,17"
+  },
+  {
+    "id": "artisan_poison_flask",
+    "n": "artisan_poison_flask",
+    "name": "Poison Flask",
+    "category": "Artisan: Alchemy",
+    "tags": [
+      "consumable",
+      "poison",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M10,2 L14,2 L14,5 L17,8 L17,17 C17,19 15,21 12,21 C9,21 7,19 7,17 L7,8 L10,5 Z M9,12 C9,12 11,10 12,12 C13,14 15,12 15,12"
+  },
+  {
+    "id": "artisan_stamina_draught",
+    "n": "artisan_stamina_draught",
+    "name": "Stamina Draught",
+    "category": "Artisan: Alchemy",
+    "tags": [
+      "consumable",
+      "buff",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M10,2 L14,2 L14,5 L18,9 L18,17 C18,20 15,22 12,22 C9,22 6,20 6,17 L6,9 L10,5 Z M9,14 L15,14 M12,10 L12,18 M9,12 L15,12"
+  },
+  {
+    "id": "artisan_empty_bottle",
+    "n": "artisan_empty_bottle",
+    "name": "Empty Bottle",
+    "category": "Artisan: Alchemy",
+    "tags": [
+      "container",
+      "craft",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M10,2 L14,2 L14,6 L16,9 L16,19 C16,21 14,22 12,22 C10,22 8,21 8,19 L8,9 L10,6 Z M10,2 L10,6 M14,6 L10,6"
+  },
+  {
+    "id": "artisan_herb_bundle",
+    "n": "artisan_herb_bundle",
+    "name": "Herb Bundle",
+    "category": "Artisan: Alchemy",
+    "tags": [
+      "material",
+      "alchemy",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M12,20 L12,10 M10,10 C8,8 6,6 8,4 C8,4 10,6 12,8 M14,10 C16,8 18,6 16,4 C16,4 14,6 12,8 M12,10 C12,10 10,12 12,14 C14,12 12,10 12,10 M9,20 L15,20 M10,22 L14,22"
+  },
+  {
+    "id": "artisan_mushroom_poison",
+    "n": "artisan_mushroom_poison",
+    "name": "Poison Mushroom",
+    "category": "Artisan: Alchemy",
+    "tags": [
+      "material",
+      "poison",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M6,12 C6,6 10,3 12,3 C14,3 18,6 18,12 Z M6,12 L18,12 M10,12 L10,20 L14,20 L14,12 M8,8 A1,1 0 1,0 8,10 A1,1 0 1,0 8,8 Z M14,6 A1,1 0 1,0 14,8 A1,1 0 1,0 14,6 Z"
+  },
+  {
+    "id": "artisan_meat_raw",
+    "n": "artisan_meat_raw",
+    "name": "Raw Meat",
+    "category": "Artisan: Alchemy",
+    "tags": [
+      "food",
+      "survival",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M6,18 C4,16 4,10 8,7 L14,4 C18,2 22,6 20,10 L18,16 C16,20 12,22 8,20 Z M10,8 C10,8 14,10 14,14 M8,12 C8,12 12,12 14,16"
+  },
+  {
+    "id": "artisan_meat_cooked",
+    "n": "artisan_meat_cooked",
+    "name": "Cooked Meat",
+    "category": "Artisan: Alchemy",
+    "tags": [
+      "food",
+      "survival",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M8,20 C4,18 3,12 6,8 L10,5 C10,5 9,9 12,10 C15,11 14,5 14,5 L18,8 C21,12 20,18 16,20 Z M12,10 L12,19 M9,13 L15,13"
+  },
+  {
+    "id": "artisan_health_tonic",
+    "n": "artisan_health_tonic",
+    "name": "Health Tonic",
+    "category": "Artisan: Alchemy",
+    "tags": [
+      "consumable",
+      "healing",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M9,2 L15,2 L15,5 L18,8 L18,18 C18,20 15,22 12,22 C9,22 6,20 6,18 L6,8 L9,5 Z M10,14 L14,14 M12,12 L12,16"
+  },
+  {
+    "id": "artisan_mana_elixir",
+    "n": "artisan_mana_elixir",
+    "name": "Mana Elixir",
+    "category": "Artisan: Alchemy",
+    "tags": [
+      "consumable",
+      "mana",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M9,2 L15,2 L15,5 L18,8 L18,18 C18,20 15,22 12,22 C9,22 6,20 6,18 L6,8 L9,5 Z M9,13 L15,13 M10,10 L14,16 M14,10 L10,16"
+  },
+  {
+    "id": "artisan_campfire",
+    "n": "artisan_campfire",
+    "name": "Campfire",
+    "category": "Artisan: Survival",
+    "tags": [
+      "camp",
+      "fire",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M5,20 L19,20 M8,20 L8,14 L12,18 L16,14 L16,20 M12,14 C12,10 8,8 10,4 M12,14 C12,10 16,8 14,4 M12,14 C12,11 12,8 12,4"
+  },
+  {
+    "id": "artisan_tent",
+    "n": "artisan_tent",
+    "name": "Camp Tent",
+    "category": "Artisan: Survival",
+    "tags": [
+      "camp",
+      "shelter",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M2,20 L12,4 L22,20 Z M12,4 L12,20 M7,12 L17,12 M2,20 L22,20"
+  },
+  {
+    "id": "artisan_bedroll",
+    "n": "artisan_bedroll",
+    "name": "Bedroll",
+    "category": "Artisan: Survival",
+    "tags": [
+      "camp",
+      "rest",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M4,14 C4,10 8,8 12,8 C16,8 20,10 20,14 L20,18 L4,18 Z M4,14 L20,14 M4,18 L4,20 C4,21 6,22 8,22 L16,22 C18,22 20,21 20,20 L20,18"
+  },
+  {
+    "id": "artisan_backpack",
+    "n": "artisan_backpack",
+    "name": "Explorer Backpack",
+    "category": "Artisan: Survival",
+    "tags": [
+      "storage",
+      "travel",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M7,6 L17,6 L19,8 L19,20 L5,20 L5,8 Z M9,6 C9,3 15,3 15,6 M9,12 L15,12 M5,10 L3,10 L3,16 L5,16 M19,10 L21,10 L21,16 L19,16"
+  },
+  {
+    "id": "artisan_lantern",
+    "n": "artisan_lantern",
+    "name": "Oil Lantern",
+    "category": "Artisan: Survival",
+    "tags": [
+      "light",
+      "camp",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M9,4 L15,4 L15,2 L9,2 Z M8,4 L8,18 C8,20 10,21 12,21 C14,21 16,20 16,18 L16,4 M8,8 L16,8 M8,14 L16,14 M12,21 L12,23 M10,8 C10,8 10,11 12,11 C14,11 14,8 14,8"
+  },
+  {
+    "id": "artisan_torch",
+    "n": "artisan_torch",
+    "name": "Burning Torch",
+    "category": "Artisan: Survival",
+    "tags": [
+      "light",
+      "fire",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M11,14 L13,14 L13,22 L11,22 Z M10,8 L14,8 L14,14 L10,14 Z M12,2 C12,5 9,6 10,8 C10,8 12,7 14,8 C15,6 12,5 12,2"
+  },
+  {
+    "id": "artisan_rope_coil",
+    "n": "artisan_rope_coil",
+    "name": "Rope Coil",
+    "category": "Artisan: Survival",
+    "tags": [
+      "tool",
+      "traversal",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M12,4 A8,8 0 1,1 12,20 A8,8 0 1,1 12,4 Z M12,7 A5,5 0 1,0 12,17 A5,5 0 1,0 12,7 Z M12,10 A2,2 0 1,1 12,14 A2,2 0 1,1 12,10 Z M18,10 L22,8 M18,14 L22,16"
+  },
+  {
+    "id": "artisan_water_canteen",
+    "n": "artisan_water_canteen",
+    "name": "Water Canteen",
+    "category": "Artisan: Survival",
+    "tags": [
+      "survival",
+      "drink",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M9,3 L15,3 L15,5 L17,7 L17,19 C17,21 15,22 12,22 C9,22 7,21 7,19 L7,7 L9,5 Z M7,11 L17,11 M10,3 L10,5 M14,3 L14,5"
+  },
+  {
+    "id": "artisan_fishing_rod",
+    "n": "artisan_fishing_rod",
+    "name": "Fishing Rod",
+    "category": "Artisan: Survival",
+    "tags": [
+      "tool",
+      "food",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M4,2 L6,4 L18,18 M6,4 L8,4 L8,6 M4,2 C4,2 2,4 4,6 L6,4 M16,16 C16,16 18,14 20,16 C22,18 20,20 18,20 C16,20 14,18 16,16 Z M18,18 L18,22"
+  },
+  {
+    "id": "artisan_hunting_trap",
+    "n": "artisan_hunting_trap",
+    "name": "Hunting Trap",
+    "category": "Artisan: Survival",
+    "tags": [
+      "tool",
+      "hunting",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M4,14 C4,9 8,6 12,6 C16,6 20,9 20,14 M4,14 L2,14 L2,18 L4,18 M20,14 L22,14 L22,18 L20,18 M4,14 L20,14 M12,6 L12,3 M9,7 L7,4 M15,7 L17,4"
+  },
+  {
+    "id": "artisan_bread_loaf",
+    "n": "artisan_bread_loaf",
+    "name": "Bread Loaf",
+    "category": "Artisan: Utility",
+    "tags": [
+      "food",
+      "trade",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M5,14 C5,8 8,6 12,6 C16,6 19,8 19,14 L19,18 L5,18 Z M5,14 L19,14 M8,10 C8,10 10,8 12,10 C14,8 16,10 16,10 M7,18 L7,21 M12,18 L12,21 M17,18 L17,21"
+  },
+  {
+    "id": "artisan_cheese_wedge",
+    "n": "artisan_cheese_wedge",
+    "name": "Cheese Wedge",
+    "category": "Artisan: Utility",
+    "tags": [
+      "food",
+      "trade",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M2,18 L12,4 L22,18 Z M2,18 L22,18 M8,14 A1.5,1.5 0 1,0 8,17 A1.5,1.5 0 1,0 8,14 Z M15,11 A1.5,1.5 0 1,0 15,14 A1.5,1.5 0 1,0 15,11 Z"
+  },
+  {
+    "id": "artisan_treasure_map",
+    "n": "artisan_treasure_map",
+    "name": "Treasure Map",
+    "category": "Artisan: Utility",
+    "tags": [
+      "quest",
+      "navigation",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M4,4 L10,6 L14,4 L20,6 L20,20 L14,18 L10,20 L4,18 Z M10,6 L10,20 M14,4 L14,18 M6,10 L9,10 M6,14 L9,14 M16,9 L18,11 L14,13"
+  },
+  {
+    "id": "artisan_treasure_chest",
+    "n": "artisan_treasure_chest",
+    "name": "Treasure Chest",
+    "category": "Artisan: Utility",
+    "tags": [
+      "reward",
+      "loot",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M3,10 L21,10 L21,20 L3,20 Z M3,10 C3,7 6,5 12,5 C18,5 21,7 21,10 M3,10 C3,7 6,5 12,5 C18,5 21,7 21,10 M3,10 L21,10 M10,14 L10,17 L14,17 L14,14 Z M6,5 L6,10 M18,5 L18,10"
+  },
+  {
+    "id": "artisan_key_rusty",
+    "n": "artisan_key_rusty",
+    "name": "Rusty Key",
+    "category": "Artisan: Utility",
+    "tags": [
+      "quest",
+      "lock",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M8,2 A5,5 0 1,0 8,12 A5,5 0 1,0 8,2 Z M13,10 L20,17 L18,19 L16,17 L14,19 L16,21 L14,22 L11,19 Z M8,5 A2,2 0 1,0 8,9 A2,2 0 1,0 8,5 Z"
+  },
+  {
+    "id": "artisan_scroll_magic",
+    "n": "artisan_scroll_magic",
+    "name": "Magic Scroll",
+    "category": "Artisan: Utility",
+    "tags": [
+      "quest",
+      "magic",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M6,3 L18,3 C20,3 20,6 18,6 L6,6 C4,6 4,3 6,3 Z M6,18 L18,18 C20,18 20,21 18,21 L6,21 C4,21 4,18 6,18 Z M6,6 L6,18 M18,6 L18,18 M8,10 L16,10 M8,14 L13,14 M15,12 L17,14 L15,16"
+  },
+  {
+    "id": "artisan_quill_pen",
+    "n": "artisan_quill_pen",
+    "name": "Quill Pen",
+    "category": "Artisan: Utility",
+    "tags": [
+      "quest",
+      "writing",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M20,2 C16,2 10,6 8,12 L6,18 L12,16 C18,14 22,8 22,4 Z M20,2 C18,6 14,10 8,12 M6,18 L4,20 M8,16 L6,20 L10,18 Z"
+  },
+  {
+    "id": "artisan_sealed_letter",
+    "n": "artisan_sealed_letter",
+    "name": "Sealed Letter",
+    "category": "Artisan: Utility",
+    "tags": [
+      "quest",
+      "story",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M3,5 L21,5 L21,19 L3,19 Z M3,5 L12,13 L21,5 M12,13 A2,2 0 1,0 12,17 A2,2 0 1,0 12,13 Z"
+  },
+  {
+    "id": "artisan_flag_marker",
+    "n": "artisan_flag_marker",
+    "name": "Quest Flag",
+    "category": "Artisan: Utility",
+    "tags": [
+      "quest",
+      "marker",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M6,2 L6,22 M6,4 L18,8 L6,14 M6,18 L20,18"
+  },
+  {
+    "id": "artisan_coin_pouch",
+    "n": "artisan_coin_pouch",
+    "name": "Coin Pouch",
+    "category": "Artisan: Utility",
+    "tags": [
+      "economy",
+      "currency",
+      "dlc"
+    ],
+    "pack": "Artisan",
+    "style": "Outline",
+    "p": "M8,8 C8,5 10,3 12,3 C14,3 16,5 16,8 L17,10 C20,11 21,14 21,17 C21,21 17,23 12,23 C7,23 3,21 3,17 C3,14 4,11 7,10 Z M9,8 C9,6 10,5 12,5 C14,5 15,6 15,8 M9,16 A3,3 0 1,0 9,22 A3,3 0 1,0 9,16 Z M15,16 A3,3 0 1,0 15,22 A3,3 0 1,0 15,16 Z"
+  }
+];
+const mods = {
+  "fire_mod": {
+    "packId": "fire_mod",
+    "name": "Ember Covenant — Flame Reality Mod",
+    "version": "1.0.0",
+    "pack": "mod",
+    "entries": [
+      {
+        "id": "sword_elegant",
+        "pack": "mod",
+        "packId": "fire_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Ignis Lacerator"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Ember-Forged"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "fire",
+              "ember",
+              "flamed",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "axe_clean",
+        "pack": "mod",
+        "packId": "fire_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Pyroclast Cleaver"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Ember-Forged"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "fire",
+              "volcanic",
+              "heavy",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bow_simple",
+        "pack": "mod",
+        "packId": "fire_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Ashwood Flamecaster"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Ember-Forged"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "fire",
+              "ranged",
+              "ember",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "staff_orb",
+        "pack": "mod",
+        "packId": "fire_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Pyre Conduit of the Eternal Flame"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Ember-Forged"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "fire",
+              "magic",
+              "staff",
+              "legendary"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "chestplate_minimal",
+        "pack": "mod",
+        "packId": "fire_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Scorched Warden's Carapace"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Ember-Forged"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "fire",
+              "armor",
+              "heat-resistant",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "helmet_knight",
+        "pack": "mod",
+        "packId": "fire_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Infernus Crown of Ashveil"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Ember-Forged"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "fire",
+              "armor",
+              "cursed",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ring_minimal",
+        "pack": "mod",
+        "packId": "fire_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Cinder-Bound Sigil of Ghal'thar"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Ember-Forged"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "fire",
+              "jewelry",
+              "magic",
+              "epic"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "potion_health",
+        "pack": "mod",
+        "packId": "fire_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Molten Vitae Draught"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "fire",
+              "consumable",
+              "healing"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shield_kite",
+        "pack": "mod",
+        "packId": "fire_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Bulwark of the Undying Pyre"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Ember-Forged"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "fire",
+              "shield",
+              "defense",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gem_prism",
+        "pack": "mod",
+        "packId": "fire_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Emberheart Shard"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "fire",
+              "gem",
+              "valuable",
+              "rare"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ice_mod": {
+    "packId": "ice_mod",
+    "name": "Glacial Covenant — Permafrost Reality Mod",
+    "version": "1.0.0",
+    "pack": "mod",
+    "entries": [
+      {
+        "id": "sword_elegant",
+        "pack": "mod",
+        "packId": "ice_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Frostfang Reaver"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Glacier-Tempered"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "ice",
+              "frost",
+              "frozen",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "axe_clean",
+        "pack": "mod",
+        "packId": "ice_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Shattergrip Permafrost Cleaver"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Glacier-Tempered"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "ice",
+              "glacial",
+              "heavy",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bow_simple",
+        "pack": "mod",
+        "packId": "ice_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Winterveil Deadeye Arc"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Glacier-Tempered"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "ice",
+              "ranged",
+              "frost",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "staff_orb",
+        "pack": "mod",
+        "packId": "ice_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Glacial Conduit of Vel'tharion"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Glacier-Tempered"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "ice",
+              "magic",
+              "staff",
+              "legendary"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "chestplate_minimal",
+        "pack": "mod",
+        "packId": "ice_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Rime-Bound Sentinel's Hauberk"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Glacier-Tempered"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "ice",
+              "armor",
+              "frost-resistant",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "helmet_knight",
+        "pack": "mod",
+        "packId": "ice_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Blizzard Crown of Ymir's Progeny"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Glacier-Tempered"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "ice",
+              "armor",
+              "mythic",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "boots_clean",
+        "pack": "mod",
+        "packId": "ice_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Tundra Striders of the Pale Court"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Glacier-Tempered"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "ice",
+              "armor",
+              "movement",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ring_minimal",
+        "pack": "mod",
+        "packId": "ice_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Hoarfrost Signet of the Deep Meridian"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Glacier-Tempered"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "ice",
+              "jewelry",
+              "magic",
+              "epic"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "potion_mana",
+        "pack": "mod",
+        "packId": "ice_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Crystalline Aether Concentrate"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "ice",
+              "consumable",
+              "mana"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shield_heavy",
+        "pack": "mod",
+        "packId": "ice_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Permafrost Aegis of Kelvyndor"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Glacier-Tempered"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "ice",
+              "shield",
+              "defense",
+              "legendary"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gem_prism",
+        "pack": "mod",
+        "packId": "ice_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Glaciershard Eternal Crystal"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "ice",
+              "gem",
+              "valuable",
+              "rare"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "void_mod": {
+    "packId": "void_mod",
+    "name": "Abyssal Covenant — Nullspace Reality Mod",
+    "version": "1.0.0",
+    "pack": "mod",
+    "entries": [
+      {
+        "id": "sword_elegant",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Nullblade the Unraveler"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Void-Touched"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "shadow",
+              "cursed",
+              "legendary"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dagger_minimal",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Eclipsewhisper — Blade of Unmaking"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Void-Touched"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "shadow",
+              "stealth",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wand_magic",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Riftcaller's Hollow Focus"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Void-Touched"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "magic",
+              "wand",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "staff_orb",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Eyeless Watcher's Abyssal Conduit"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Void-Touched"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "magic",
+              "staff",
+              "legendary"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "helmet_knight",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Voidgazer's Cowl of the Outer Dark"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Void-Touched"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "armor",
+              "eldritch",
+              "rare"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "chestplate_minimal",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Shroud of the Obliterated Heaven"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Void-Touched"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "armor",
+              "cursed",
+              "legendary"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "amulet_gem",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Resonance of the Hollow Absolute"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Void-Touched"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "jewelry",
+              "amulet",
+              "epic"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ring_minimal",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Sigil of Zhal'neth the Consuming"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Void-Touched"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "jewelry",
+              "magic",
+              "epic"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "potion_health",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Void-Drinker's Effulgence"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "consumable",
+              "healing"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shield_heavy",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Abyss-Forged Bastion of Nth'arak"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Void-Touched"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "shield",
+              "defense",
+              "legendary"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gem_prism",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Nullstone Fragment of the First Silence"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "gem",
+              "valuable",
+              "legendary"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "skull_minimal",
+        "pack": "mod",
+        "packId": "void_mod",
+        "rules": [
+          {
+            "type": "REPLACE",
+            "field": "name",
+            "value": "Cranium of the Unmade Sage"
+          },
+          {
+            "type": "REPLACE",
+            "field": "style",
+            "value": "Void-Touched"
+          },
+          {
+            "type": "EXTEND",
+            "field": "tags",
+            "value": [
+              "void",
+              "relic",
+              "necromancy",
+              "rare"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+};
+
+// A single SVG definition drives previews, PNGs and atlases.
+const modifierColors = {fire_mod:'#ff7540',ice_mod:'#65d9ff',void_mod:'#ba7cff'};
+function renderStyle(asset, settings) {
+  const mod = modifierColors[asset.mod];
+  return {color: mod || settings.primary, stroke: settings.stroke, glow: mod ? Math.max(10,settings.glow) : settings.glow};
+}
+function svgFor(asset, settings, size=24) {
+  const {color,stroke,glow}=renderStyle(asset,settings);
+  // Zero-width strokes are intentionally invisible. Do not substitute a default.
+  const defs=glow>0 ? `<defs><filter id="glow" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${glow/12}" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` : '';
+  // A small inset protects wide strokes at the edges; identical framing at every size.
+  const paths=asset.layers?asset.layers.map(layer=>{const c=layer.color??color;return `<path d="${layer.p}" fill="${layer.fill?c:'none'}" stroke="${c}" stroke-width="${layer.stroke}" stroke-linecap="round" stroke-linejoin="round"/>`;}).join(''):`<path d="${asset.p}" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 28 28" width="${size}" height="${size}" fill="none">${defs}<g${glow>0?' filter="url(#glow)"':''}>${paths}</g></svg>`;
+}
+function previewURL(asset, settings) {return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgFor(asset,settings,96));}
+async function rasterize(asset,settings,size) {
+  const url=URL.createObjectURL(new Blob([svgFor(asset,settings,size)],{type:'image/svg+xml'}));
+  try {
+    const img=new Image();
+    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('SVG decode failed: '+asset.id));img.src=url;});
+    const canvas=document.createElement('canvas'); canvas.width=canvas.height=size;
+    const ctx=canvas.getContext('2d'); if(!ctx) throw new Error('Canvas unavailable');
+    ctx.drawImage(img,0,0,size,size);return canvas;
+  } finally { URL.revokeObjectURL(url); }
+}
+function pngBlob(canvas) {return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG encoding failed')),'image/png'));}
+
+// ZIP32, stored entries (no compression), UTF-8 filenames, CRC-32.
+// All generated data is small; avoid third-party ZIP dependencies.
+const encoder = new TextEncoder();
+const table=Uint32Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=(i>>>1)^((i&1)?0xedb88320:0);return i>>>0;});
+function crc32(bytes){let n=0xffffffff;for(const b of bytes)n=(n>>>8)^table[(n^b)&255];return (n^0xffffffff)>>>0;}
+function header(size){const bytes=new Uint8Array(size),view=new DataView(bytes.buffer);return {bytes,u16:(p,v)=>view.setUint16(p,v,true),u32:(p,v)=>view.setUint32(p,v,true)};}
+async function makeZip(entries,{signal}={}){
+  const local=[],central=[],seen=new Set(),directories=new Set();
+  signal?.throwIfAborted();let offset=0,centralSize=0;
+  if(entries.length>65535)throw new Error('Too many ZIP entries');
+  for(const [name,value] of entries){
+    signal?.throwIfAborted();
+    if(!/^[a-zA-Z0-9_./-]+$/.test(name)||name.startsWith('/')||name.split('/').some(part=>!part||part==='.'||part==='..'))throw new Error('Invalid ZIP name: '+name);
+    const parts=name.toLowerCase().split('/'),key=parts.join('/');
+    if(parts.some(part=>part.endsWith('.')||/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(part))||seen.has(key)||directories.has(key))throw new Error('Invalid or conflicting ZIP name: '+name);
+    for(let i=1;i<parts.length;i++){const dir=parts.slice(0,i).join('/');if(seen.has(dir))throw new Error('Conflicting ZIP path: '+name);directories.add(dir);}seen.add(key);
+    const filename=encoder.encode(name);if(filename.length>65535)throw new Error('ZIP filename too long');const data=typeof value==='string'?encoder.encode(value):new Uint8Array(await value.arrayBuffer());signal?.throwIfAborted();if(data.length>0xffffffff||offset+30+filename.length+data.length>0xffffffff)throw new Error('ZIP32 size limit');const crc=crc32(data);
+    const h=header(30);h.u32(0,0x04034b50);h.u16(4,20);h.u16(6,0x800);h.u16(12,33);h.u32(14,crc);h.u32(18,data.length);h.u32(22,data.length);h.u16(26,filename.length);
+    const c=header(46);c.u32(0,0x02014b50);c.u16(4,20);c.u16(6,20);c.u16(8,0x800);c.u16(14,33);c.u32(16,crc);c.u32(20,data.length);c.u32(24,data.length);c.u16(28,filename.length);c.u32(42,offset);
+    local.push(h.bytes,filename,data);central.push(c.bytes,filename);offset+=30+filename.length+data.length;centralSize+=46+filename.length;
+    if(local.length%24===0)await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  signal?.throwIfAborted();
+  if(offset+centralSize+22>0xffffffff)throw new Error('ZIP32 size limit');
+  const e=header(22);e.u32(0,0x06054b50);e.u16(8,entries.length);e.u16(10,entries.length);e.u32(12,centralSize);e.u32(16,offset);
+  return new Blob([...local,...central,e.bytes],{type:'application/zip'});
+}
+
+
+
+const exportSizes = Object.freeze([24,32,48,64,72,96,128,256,512,1024]);
+// Conservative decoded-pixel budget, not a guarantee of available browser memory.
+function planExport(count,size,atlas=false){
+  if(!Number.isSafeInteger(count)||count<1||count>10000)throw new Error('No matching icons or invalid count.');
+  if(!exportSizes.includes(size))throw new Error('Unsupported export resolution.');
+  const padding=4,cell=size+padding,cols=Math.ceil(Math.sqrt(count)),rows=Math.ceil(count/cols);
+  const width=cols*cell,height=rows*cell;
+  if(count*size*size>64_000_000)throw new Error('Batch exceeds pixel budget. Filter the catalog or choose a smaller size.');
+  if(atlas&&(width>8192||height>8192||width*height>32_000_000))throw new Error('Atlas too large. Filter the catalog or choose a smaller size.');
+  return {padding,cell,cols,rows,width,height};
+}
+async function exportAssets(assets,settings,{atlas=false,signal,onProgress=()=>{}}={}) {
+  const size=settings.size,{padding,cell,cols,width,height}=planExport(assets.length,size,atlas);
+  signal?.throwIfAborted();
+  let sheet,ctx;const frames=Object.create(null),entries=[];
+  if(atlas){sheet=document.createElement('canvas');sheet.width=width;sheet.height=height;ctx=sheet.getContext('2d');if(!ctx)throw new Error('Atlas canvas unavailable');}
+  const folder=[24,48,72,96].includes(size)?`png_${size/24}x`:`png_${size}px`;
+  for(const [i,asset] of assets.entries()){
+    signal?.throwIfAborted();
+    const canvas=await rasterize(asset,settings,size);
+    entries.push([`svg/${asset.id}.svg`,svgFor(asset,settings,size)],[`${folder}/${asset.id}.png`,await pngBlob(canvas)]);
+    if(atlas){const x=i%cols*cell+padding/2,y=Math.floor(i/cols)*cell+padding/2;ctx.drawImage(canvas,x,y);frames[asset.id]={x,y,width:size,height:size,category:asset.category};}
+    onProgress(Math.round((i+1)/assets.length*95));
+    if(i%8===0)await new Promise(r=>setTimeout(r,0));
+  }
+  signal?.throwIfAborted();
+  if(atlas){const phaserFrames=Object.fromEntries(Object.entries(frames).map(([id,f])=>[id,{frame:{x:f.x,y:f.y,w:f.width,h:f.height},rotated:false,trimmed:false,spriteSourceSize:{x:0,y:0,w:f.width,h:f.height},sourceSize:{w:f.width,h:f.height}}]));entries.push(['atlas/spritesheet.png',await pngBlob(sheet)],['atlas/metadata.json',JSON.stringify(frames,null,2)],['atlas/phaser.json',JSON.stringify({frames:phaserFrames,meta:{app:'RPG Asset Forge',image:'spritesheet.png',format:'RGBA8888',size:{w:width,h:height},scale:'1'}},null,2)]);}
+  entries.push(['manifest.json',JSON.stringify({version:'2.1.0-rc.4',count:assets.length,size,theme:settings.theme,settings:{primary:settings.primary,stroke:settings.stroke,glow:settings.glow},assets:assets.map(a=>({id:a.id,name:a.name,category:a.category,tags:a.tags,modifier:a.mod||null,...renderStyle(a,settings),...(a.layers?{layers:a.layers}:{})}))},null,2)]);
+  const blob=await makeZip(entries,{signal});signal?.throwIfAborted();onProgress(100);return blob;
+}
+
+
+
+function validatePreset(value){
+  const fail=()=>{throw new Error('Invalid preset: expected a version 1 Forge profile with valid settings.');};
+  if(!value||typeof value!=='object'||Array.isArray(value)||value.version!==1||!['dark-fantasy','sci-fi'].includes(value.theme)||!exportSizes.includes(value.size)||typeof value.primary!=='string'||!/^#[0-9a-f]{6}$/i.test(value.primary)||!Number.isFinite(value.stroke)||value.stroke<0||value.stroke>5||!Number.isInteger(value.stroke*2)||!Number.isInteger(value.glow)||value.glow<0||value.glow>50||!Array.isArray(value.mods)||value.mods.length>Object.keys(mods).length||new Set(value.mods).size!==value.mods.length||!value.mods.every(id=>typeof id==='string'&&Object.hasOwn(mods,id)))fail();
+  return {version:1,theme:value.theme,size:value.size,primary:value.primary.toLowerCase(),stroke:value.stroke,glow:value.glow,mods:[...value.mods]};
+}
+function makePreset(settings){return validatePreset({version:1,theme:settings.theme,size:settings.size,primary:settings.primary,stroke:settings.stroke,glow:settings.glow,mods:[...settings.mods]});}
+
+// New hand-authored outline geometry. Original catalog remains untouched.
+const expansionGroups = {
+ 'Exploration':[
+ ['waypoint','Waystone','M12 2 L19 8 L17 20 L7 20 L5 8 Z M12 6 L12 16 M9 11 L15 11'],
+ ['mountain_pass','Mountain Pass','M2 20 L9 5 L14 15 L17 9 L22 20 Z M7 9 L9 12 L11 9'],
+ ['cave','Cave Entrance','M2 21 L4 11 Q6 3 12 3 Q18 3 20 11 L22 21 Z M8 21 L8 14 Q12 7 16 14 L16 21'],
+ ['bridge','Stone Bridge','M2 8 L22 8 M2 11 L22 11 M4 11 L4 21 M20 11 L20 21 M7 21 Q7 12 12 12 Q17 12 17 21'],
+ ['lighthouse','Lighthouse','M8 21 L9 8 L15 8 L16 21 Z M8 8 L8 4 L16 4 L16 8 M7 4 L12 1 L17 4 M3 4 L1 6 M21 4 L23 6'],
+ ['ship','Sailing Ship','M2 17 L22 17 L18 21 L6 21 Z M12 3 L12 17 M12 3 L4 14 L12 14 M14 5 L20 14 L14 14 Z'],
+ ['anchor','Anchor','M12 6 L12 21 M8 4 Q8 1 12 1 Q16 1 16 4 Q16 7 12 7 Q8 7 8 4 M7 10 L17 10 M3 15 L3 18 Q12 25 21 18 L21 15'],
+ ['watchtower','Watchtower','M5 22 L7 10 L17 10 L19 22 Z M5 10 L5 3 L8 3 L8 6 L11 6 L11 3 L14 3 L14 6 L17 6 L17 3 L20 3 L20 10 Z M10 22 L10 17 L14 17 L14 22'],
+ ['footprints','Footprints','M6 3 Q10 3 10 8 Q10 12 7 12 Q4 12 4 8 Q4 5 6 3 Z M6 14 L9 14 L9 18 L6 18 Z M16 8 Q20 8 20 13 Q20 17 17 17 Q14 17 14 13 Q14 10 16 8 Z M16 19 L19 19 L19 23 L16 23 Z'],
+ ['dungeon_gate','Dungeon Gate','M3 22 L3 10 Q3 2 12 2 Q21 2 21 10 L21 22 M7 22 L7 10 Q7 6 12 6 Q17 6 17 10 L17 22 M12 6 L12 22 M7 14 L17 14'] ],
+ 'Creatures':[
+ ['dragon_head','Dragon Head','M3 7 L9 9 L7 2 L14 7 L20 3 L19 11 L22 15 L17 18 L12 16 L10 22 L5 18 L7 12 Z M15 11 L17 11'],
+ ['wolf_head','Wolf Head','M3 3 L10 8 L14 8 L21 3 L20 16 L12 22 L4 16 Z M7 12 L10 14 M17 12 L14 14 M10 17 L14 17 L12 19 Z'],
+ ['spider','Cave Spider','M9 11 Q6 15 9 20 Q12 23 15 20 Q18 15 15 11 Z M9 11 Q7 6 12 6 Q17 6 15 11 M9 13 L4 9 L2 5 M8 15 L3 14 L1 17 M9 18 L5 21 M15 13 L20 9 L22 5 M16 15 L21 14 L23 17 M15 18 L19 21'],
+ ['bat','Night Bat','M12 9 L9 5 L9 12 L3 5 L1 16 Q5 12 8 19 L12 16 L16 19 Q19 12 23 16 L21 5 L15 12 L15 5 Z'],
+ ['slime','Slime','M2 18 Q2 12 7 9 Q11 2 15 9 Q22 12 22 18 Q22 21 12 21 Q2 21 2 18 Z M8 15 L8 16 M16 15 L16 16 M10 19 L14 19'],
+ ['mimic','Mimic Chest','M3 12 L21 12 L21 21 L3 21 Z M3 12 L5 4 L20 2 L21 8 Z M5 12 L8 15 L11 12 L14 15 L17 12 L20 15 M9 18 L15 18'],
+ ['ghost','Wandering Ghost','M4 22 L4 11 Q4 3 12 3 Q20 3 20 11 L20 22 L16 18 L12 22 L8 18 Z M8 11 L8 13 M16 11 L16 13 M11 16 L13 16'],
+ ['golem','Stone Golem','M8 2 L16 2 L19 8 L16 12 L8 12 L5 8 Z M6 12 L3 14 L2 20 L7 22 L9 14 M18 12 L21 14 L22 20 L17 22 L15 14 M10 16 L14 16 L15 22 L9 22 Z M9 7 L10 7 M14 7 L15 7'],
+ ['serpent','Serpent','M18 3 Q23 4 21 8 L16 11 Q13 13 17 15 Q20 19 15 21 Q6 24 3 18 Q1 14 8 12 L12 11 M17 4 L19 4 M21 8 L23 10 M8 12 Q12 15 8 17'],
+ ['owl','Forest Owl','M4 3 L10 7 L14 7 L20 3 L21 14 Q20 22 12 22 Q4 22 3 14 Z M6 11 Q8 7 10 11 Q8 15 6 11 Z M14 11 Q16 7 18 11 Q16 15 14 11 Z M10 15 L14 15 L12 18 Z'] ],
+ 'Weather':[
+ ['sunrise','Sunrise','M3 18 L21 18 M6 18 Q6 11 12 11 Q18 11 18 18 M12 3 L12 7 M3 8 L6 11 M21 8 L18 11 M4 22 L20 22'],
+ ['moon_phase','Crescent Moon','M19 3 Q8 1 4 10 Q0 20 12 22 Q19 22 22 15 Q10 18 10 9 Q10 4 19 3 Z'],
+ ['rain_cloud','Rain Cloud','M5 13 Q1 13 2 9 Q3 6 7 7 Q9 1 15 4 Q19 4 19 8 Q23 8 22 13 Z M7 16 L5 20 M13 16 L11 22 M19 16 L17 20'],
+ ['snow_cloud','Snow Cloud','M4 12 Q1 10 4 7 L8 7 Q10 2 15 4 Q18 4 19 8 Q23 8 22 12 Z M8 15 L8 21 M5 18 L11 18 M16 15 L16 21 M13 18 L19 18'],
+ ['storm','Thunderstorm','M3 12 Q1 8 5 7 L8 7 Q9 2 15 4 Q19 4 19 8 Q23 8 21 12 Z M13 12 L9 17 L13 17 L10 23 L18 15 L14 15 Z'],
+ ['wind','Gust','M2 8 L15 8 Q20 8 18 4 Q16 1 13 4 M2 12 L21 12 Q24 12 22 8 M2 16 L13 16 Q18 16 17 20 Q15 23 12 20'],
+ ['fog','Fog','M4 9 Q1 6 5 5 L8 5 Q11 1 15 3 Q19 3 19 7 L22 9 Z M2 13 L22 13 M4 17 L20 17 M2 21 L22 21'],
+ ['tornado','Tornado','M2 4 L22 4 M4 8 L20 8 M6 12 L18 12 M8 16 L16 16 M10 20 L14 20'],
+ ['eclipse','Eclipse','M12 2 Q22 2 22 12 Q22 22 12 22 Q2 22 2 12 Q2 2 12 2 Z M16 4 Q8 3 6 12 Q6 20 15 20 Q9 12 16 4 Z'],
+ ['rainbow','Rainbow','M2 19 Q2 3 12 3 Q22 3 22 19 M6 19 Q6 7 12 7 Q18 7 18 19 M10 19 Q10 11 12 11 Q14 11 14 19'] ],
+ 'Game Systems':[
+ ['skill_tree','Skill Tree','M12 3 L12 10 M5 15 L5 10 L19 10 L19 15 M12 10 L12 15 M9 1 L15 1 L15 5 L9 5 Z M2 15 L8 15 L8 21 L2 21 Z M9 15 L15 15 L15 21 L9 21 Z M16 15 L22 15 L22 21 L16 21 Z'],
+ ['dice','Dice Roll','M4 4 L20 4 L20 20 L4 20 Z M8 8 L8 9 M16 8 L16 9 M12 12 L12 13 M8 16 L8 17 M16 16 L16 17'],
+ ['trophy','Achievement Trophy','M7 3 L17 3 L17 9 Q17 15 12 15 Q7 15 7 9 Z M7 5 L2 5 L2 9 Q2 12 7 12 M17 5 L22 5 L22 9 Q22 12 17 12 M12 15 L12 20 M7 22 L17 22 L17 20 L7 20 Z'],
+ ['hourglass','Cooldown','M5 2 L19 2 M5 22 L19 22 M7 2 L7 7 L12 12 L7 17 L7 22 M17 2 L17 7 L12 12 L17 17 L17 22'],
+ ['save_slot','Save Slot','M3 3 L17 3 L21 7 L21 21 L3 21 Z M7 3 L7 10 L16 10 L16 3 M7 21 L7 14 L17 14 L17 21'],
+ ['party','Party Members','M12 2 Q16 2 16 6 Q16 10 12 10 Q8 10 8 6 Q8 2 12 2 Z M5 22 L5 16 Q12 10 19 16 L19 22 Z M5 5 Q2 5 2 9 Q2 12 5 12 M19 5 Q22 5 22 9 Q22 12 19 12'],
+ ['dialogue_choice','Dialogue Choice','M2 3 L22 3 L22 16 L13 16 L7 22 L7 16 L2 16 Z M6 8 L18 8 M6 12 L15 12'],
+ ['craft_queue','Crafting Queue','M3 4 L9 4 L9 10 L3 10 Z M12 7 L22 7 M3 14 L9 14 L9 20 L3 20 Z M12 17 L22 17 M5 7 L7 7 M5 17 L7 17'],
+ ['fast_travel','Fast Travel','M2 6 L9 6 L9 2 L16 9 L9 16 L9 12 L2 12 Z M14 17 L20 17 L20 13 L23 19 L20 23 L20 21 L14 21 Z'],
+ ['difficulty','Difficulty Meter','M3 20 L3 15 L7 15 L7 20 Z M10 20 L10 10 L14 10 L14 20 Z M17 20 L17 4 L21 4 L21 20 Z'] ]
+};
+const expansionAssets=Object.entries(expansionGroups).flatMap(([category,items])=>items.map(([id,name,p])=>({id:`forge_${id}`,n:`forge_${id}`,name,category,tags:[...name.toLowerCase().split(' '),category.toLowerCase(),'expansion'],pack:'Workshop Expansion',style:'Outline',p})));
+
+
+const workspaceLimit=512*1024;
+const pathArity={M:2,L:2,H:1,V:1,C:6,S:4,Q:4,T:2,A:7,Z:0};
+// Accept a deliberately small path grammar, not XML, CSS, arbitrary SVG or URL references.
+function canonicalCoordinate(value){
+  // Avoid scientific notation, which is outside the supported grammar.
+  const [whole,fraction='']=value.replace(/^[+-]/,'').split('.');
+  const digits=(whole.replace(/^0+/,'')||'0')+(fraction.replace(/0+$/,'')?'.'+fraction.replace(/0+$/,''):'');
+  return digits==='0'?'0':(value.startsWith('-')?'-':'')+digits;
+}
+function validatePath(value){
+  if(typeof value!=='string'||value.length>2048||!/^[MLHVCSQTAZ0-9+.,\s-]+$/.test(value))throw new Error('Use absolute M/L/H/V/C/S/Q/T/A/Z path commands only.');
+  const tokens=value.match(/[MLHVCSQTAZ]|[+-]?(?:\d+(?:\.\d*)?|\.\d+)/g)||[];
+  if(tokens.join('')!==value.replace(/[\s,]/g,'')||tokens[0]!=='M'||tokens.length>512)throw new Error('Path must begin with M and contain valid coordinates.');
+  let i=0,draw=false;const canonical=[];while(i<tokens.length){const command=tokens[i++];if(!Object.hasOwn(pathArity,command))throw new Error('Write each path command explicitly.');const n=pathArity[command],args=tokens.slice(i,i+n);if(args.length!==n||args.some(x=>!/^[-+]?\d*\.?\d+$|^[-+]?\d+\.$/.test(x)||Math.abs(Number(x))>128))throw new Error('Invalid path coordinate or arity.');if(command==='A'&&(Number(args[0])<0||Number(args[1])<0||!["0","1"].includes(canonicalCoordinate(args[3]))||!["0","1"].includes(canonicalCoordinate(args[4]))))throw new Error('Invalid arc radius or flag.');if(!['M','Z'].includes(command))draw=true;canonical.push(command,...args.map(x=>canonicalCoordinate(x)));i+=n;}
+  if(!draw)throw new Error('Path requires at least one drawing command.');const result=canonical.join(' ');if(result.length>2048)throw new Error('Path exceeds canonical 2048 character limit.');return result;
+}
+function pathCoordinates(path){
+  const t=validatePath(path).split(' '),result=[];
+  for(let i=0;i<t.length;){const command=t[i++];for(let j=0;j<pathArity[command];j++,i++)result.push({token:i,command,axis:command==='A'?['rx','ry','rotation','large-arc','sweep','x','y'][j]:(command==='V'||(command!=='H'&&j%2))?'y':'x',value:Number(t[i])});}return result;
+}
+function editCoordinate(path,index,value){
+  const t=validatePath(path).split(' '),point=pathCoordinates(path)[index];
+  if(!Number.isInteger(index)||!point||!Number.isFinite(value)||Math.abs(value)>128)throw new Error('Invalid coordinate.');
+  t[point.token]=value.toFixed(6);return validatePath(t.join(' '));
+}
+function transformPath(path,{dx=0,dy=0,scale=1}={}){
+  if(![dx,dy,scale].every(Number.isFinite)||scale<=0||scale>8)throw new Error('Invalid transform. Scale must be greater than 0 and at most 8.');
+  const t=validatePath(path).split(' '),out=[];
+  for(let i=0;i<t.length;){const cmd=t[i++];out.push(cmd);for(let j=0;j<pathArity[cmd];j++){const value=Number(t[i++]);if(cmd==='A'&&j<5){out.push((j<2?value*scale:value).toFixed(6));continue;}const axis=cmd==='A'?j-5:cmd==='V'?1:cmd==='H'?0:j%2;const x=12+(value-12)*scale+(axis?dy:dx);out.push(x.toFixed(6));}}
+  return validatePath(out.join(' '));
+}
+// Parse a small SVG subset; never attach source markup to the document.
+function importSvgLayers(text){
+  if(typeof text!=='string'||text.length>65536||/<!|<\?/i.test(text))throw new Error('Use a plain SVG without declarations or entities (64 KiB maximum).');
+  const doc=new DOMParser().parseFromString(text,'image/svg+xml'),root=doc.documentElement;
+  if(root.localName!=='svg'||root.namespaceURI!=='http://www.w3.org/2000/svg'||doc.getElementsByTagName('parsererror').length)throw new Error('Invalid SVG document.');
+  const attrs=(el,allowed)=>{for(const a of el.attributes)if(!allowed.includes(a.name))throw new Error('Unsupported SVG attribute: '+a.name);};
+  attrs(root,['xmlns','viewBox','width','height','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin']);
+  if(!['0 0 24 24','-2 -2 28 28'].includes((root.getAttribute('viewBox')||'').trim().replace(/[,\s]+/g,' ')))throw new Error('SVG must use viewBox 0 0 24 24 or -2 -2 28 28.');
+  const value=(el,k,fallback)=>el.getAttribute(k)??root.getAttribute(k)??fallback;
+  // The Forge exporter wraps unfiltered paths in an attribute-free group.
+  // Accept that exact shape; groups with transforms, styles or nested content remain rejected.
+  let children=[...root.children];
+  if(children.length===1&&children[0].localName==='g'&&children[0].namespaceURI===root.namespaceURI){
+    attrs(children[0],[]);children=[...children[0].children];
+  }
+  if(children.length<1||children.length>12)throw new Error('Use 1–12 direct paths.');
+  const layers=children.map(el=>{
+    if(el.localName!=='path'||el.namespaceURI!==root.namespaceURI||el.children.length)throw new Error('Only direct path elements are supported.');
+    attrs(el,['d','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin']);
+    for(const k of ['stroke-linecap','stroke-linejoin'])if(value(el,k,'round')!=='round')throw new Error('Only round stroke caps and joins are supported.');
+    const fill=value(el,'fill','#000000'),stroke=value(el,'stroke','none');
+    if(![fill,stroke].every(c=>c==='none'||/^#[0-9a-f]{6}$/i.test(c))||(fill==='none'&&stroke==='none')||(fill!=='none'&&stroke!=='none'&&fill.toLowerCase()!==stroke.toLowerCase()))throw new Error('Use a single hex color per path, or none for fill/stroke.');
+    return {p:el.getAttribute('d'),color:fill==='none'?stroke:fill,fill:fill!=='none',stroke:stroke==='none'?0:Number(value(el,'stroke-width','1'))};
+  });return validateLayers(layers);
+}
+function validateLayers(layers){
+  if(!Array.isArray(layers)||layers.length<1||layers.length>12)throw new Error('Use 1–12 layers.');
+  return layers.map(layer=>{
+    if(!layer||typeof layer!=='object'||(layer.color!==null&&(typeof layer.color!=='string'||!/^#[0-9a-f]{6}$/i.test(layer.color)))||typeof layer.fill!=='boolean'||!Number.isFinite(layer.stroke)||layer.stroke<0||layer.stroke>5||!Number.isInteger(layer.stroke*2))throw new Error('Invalid layer style.');
+    return {p:validatePath(layer.p),color:layer.color===null?null:layer.color.toLowerCase(),fill:layer.fill,stroke:layer.stroke};
+  });
+}
+function validateCustomIcon(raw,used){
+  if(!raw||typeof raw!=='object'||typeof raw.id!=='string'||!/^custom_[a-z0-9][a-z0-9_-]{0,47}$/.test(raw.id)||used.has(raw.id))throw new Error('Use a unique ID starting with custom_.');
+  if(typeof raw.name!=='string'||!raw.name.trim()||raw.name.length>64||/[\u0000-\u001f\u007f]/.test(raw.name))throw new Error('Enter a name of 1–64 characters.');
+  const tags=raw.tags??[];if(!Array.isArray(tags)||tags.length>12||tags.some(t=>typeof t!=='string'||!t.trim()||t.length>32||/[\u0000-\u001f\u007f]/.test(t)))throw new Error('Invalid tags.');
+  const layers=Object.hasOwn(raw,'layers')?validateLayers(raw.layers):null;
+  return {id:raw.id,n:raw.id,name:raw.name.trim(),category:'Custom',tags:tags.map(t=>t.trim()),pack:'User Workshop',style:layers?'Layered':'Outline',p:layers?layers[0].p:validatePath(raw.p),...(layers?{layers}:{})};
+}
+function validateWorkspace(raw,builtins){
+  if(!raw||![1,2].includes(raw.version)||!Array.isArray(raw.custom)||raw.custom.length>100||!Array.isArray(raw.collection)||raw.collection.length>builtins.length+100)throw new Error('Invalid workspace schema.');
+  const preset=validatePreset(raw.preset),used=new Set(builtins.map(a=>a.id)),custom=[];
+  for(const icon of raw.custom){if(raw.version===1&&Object.hasOwn(icon??{},'layers'))throw new Error('Layered icons require workspace v2.');const a=validateCustomIcon(icon,used);used.add(a.id);custom.push(a);}
+  if(new Set(raw.collection).size!==raw.collection.length||raw.collection.some(id=>typeof id!=='string'||!used.has(id)))throw new Error('Invalid collection IDs.');
+  const result={version:2,preset,custom,collection:[...raw.collection]};
+  if(new TextEncoder().encode(JSON.stringify(result,null,2)).length>workspaceLimit)throw new Error('Workspace exceeds 512 KiB.');
+  return result;
+}
+function makeWorkspace(settings,custom,collection,builtins){return validateWorkspace({version:2,preset:makePreset(settings),custom,collection:[...collection]},builtins);}
+
+
+
+// Only validated geometry is rendered; no raw SVG or markup is accepted.
+const studioShapes={rectangle:'M 5 5 L 19 5 L 19 19 L 5 19 Z',diamond:'M 12 2 L 22 12 L 12 22 L 2 12 Z',circle:'M 12 3 C 17 3 21 7 21 12 C 21 17 17 21 12 21 C 7 21 3 17 3 12 C 3 7 7 3 12 3 Z',triangle:'M 12 3 L 22 21 L 2 21 Z',line:'M 4 4 L 20 20',cross:'M 12 3 L 12 21 M 3 12 L 21 12'};
+function initStudio({getSettings,commit}){
+ const el=id=>document.getElementById(id), dialog=el('studioDialog'), copy=x=>JSON.parse(JSON.stringify(x));
+ let layers=[],index=-1,undo=[],redo=[],editing=null,points=[],session=0;
+ const snapshot=()=>({layers:copy(layers),index});
+ function update(){
+   const select=el('studioLayers');select.replaceChildren();layers.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${l.fill?'Filled':'Outline'} · ${l.color??'Theme color'}`;select.append(o)});select.value=String(index);
+   const l=layers[index];for(const id of ['studioColor','studioInherit','studioFill','studioStroke','studioPath','studioApplyPath','studioRemove','studioUp','studioDown','studioTransform','studioDx','studioDy','studioScale','studioCoordinate','studioCoordinateValue','studioCoordinateApply'])el(id).disabled=!l;
+   if(l){el('studioColor').value=l.color??getSettings().primary;el('studioInherit').checked=l.color===null;el('studioFill').checked=l.fill;el('studioStroke').value=l.stroke;el('studioPath').value=l.p;}
+   else{el('studioPath').value='';}
+   const coord=el('studioCoordinate'),old=coord.value,values=l?pathCoordinates(l.p):[];coord.replaceChildren();values.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${v.command} / ${v.axis.toUpperCase()} = ${v.value}`;coord.append(o);});if(values.some((_,i)=>String(i)===old))coord.value=old;el('studioCoordinateValue').value=values[Number(coord.value)]?.value??'';
+   el('studioUp').disabled=index<=0;el('studioDown').disabled=index<0||index>=layers.length-1;el('studioUndo').disabled=!undo.length;el('studioRedo').disabled=!redo.length;el('studioAdd').disabled=layers.length>=12;el('studioFinish').disabled=points.length<2||layers.length>=12;el('studioClearPoints').disabled=!points.length;
+   const settings=getSettings(), svg=el('studioCanvas');svg.replaceChildren();
+   // Construct only SVG elements with validated path and style attributes.
+   for(const l of layers){const path=document.createElementNS('http://www.w3.org/2000/svg','path');const color=l.color??settings.primary;for(const [k,v] of Object.entries({d:l.p,fill:l.fill?color:'none',stroke:color,'stroke-width':l.stroke,'stroke-linecap':'round','stroke-linejoin':'round'}))path.setAttribute(k,v);svg.append(path);}
+   if(points.length){const path=document.createElementNS('http://www.w3.org/2000/svg','polyline');path.setAttribute('points',points.map(p=>p.join(',')).join(' '));path.setAttribute('fill','none');path.setAttribute('stroke','#8cecff');path.setAttribute('stroke-width','.4');svg.append(path);for(const [x,y] of points){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','.35');c.setAttribute('fill','#8cecff');svg.append(c);}}
+   el('studioLayerCount').textContent=`${layers.length}/12 layers · ${points.length} drawing points`;const preview=el('studioPreview');if(layers.length)preview.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgFor({layers},settings,96));else preview.removeAttribute('src');
+ }
+ function change(fn){const before=snapshot();fn();undo.push(before);if(undo.length>50)undo.shift();redo=[];el('studioError').textContent='';update();}
+ function add(p){if(layers.length>=12)return;change(()=>{layers.push({p:validatePath(p),color:null,fill:false,stroke:getSettings().stroke});index=layers.length-1;});}
+ function style(patch){if(index<0)return;change(()=>{layers[index]=validateLayers([{...layers[index],...patch}])[0]});}
+ function restore(from,to){if(!from.length)return;to.push(snapshot());const prev=from.pop();layers=prev.layers;index=prev.index;update();}
+ el('studioAdd').onclick=()=>add(studioShapes[el('studioShape').value]);el('studioLayers').onchange=e=>{index=Number(e.target.value);update();};
+ el('studioColor').onchange=e=>style({color:e.target.value});el('studioInherit').onchange=e=>style({color:e.target.checked?null:el('studioColor').value});el('studioFill').onchange=e=>style({fill:e.target.checked});el('studioStroke').onchange=e=>style({stroke:Number(e.target.value)});
+ el('studioCoordinate').onchange=()=>{const v=pathCoordinates(layers[index].p)[Number(el('studioCoordinate').value)];el('studioCoordinateValue').value=v.value;};
+ el('studioCoordinateApply').onclick=()=>{try{if(el('studioCoordinateValue').value==='')throw new Error('Enter a coordinate.');style({p:editCoordinate(layers[index].p,Number(el('studioCoordinate').value),Number(el('studioCoordinateValue').value))});}catch(e){el('studioError').textContent=e.message;}};
+ el('studioTransform').onclick=()=>{try{style({p:transformPath(layers[index].p,{dx:Number(el('studioDx').value),dy:Number(el('studioDy').value),scale:Number(el('studioScale').value)})});}catch(e){el('studioError').textContent=e.message;}};
+ el('studioSvgImport').onchange=async e=>{const input=e.target,file=input.files[0],started=session;if(!file)return;input.disabled=true;try{if(file.size>65536)throw new Error('SVG exceeds 64 KiB.');const incoming=importSvgLayers(await file.text());if(!dialog.open||session!==started)return;if(layers.length+incoming.length>12)throw new Error('Maximum 12 layers.');change(()=>{layers.push(...incoming);index=layers.length-1;});}catch(err){if(session===started&&dialog.open)el('studioError').textContent=err.message;}finally{input.value='';input.disabled=false;}};
+ el('studioApplyPath').onclick=()=>{try{style({p:validatePath(el('studioPath').value)});}catch(e){el('studioError').textContent=e.message;}};
+ el('studioRemove').onclick=()=>{if(index>=0)change(()=>{layers.splice(index,1);index=Math.min(index,layers.length-1);});};
+ function move(delta){const next=index+delta;if(index<0||next<0||next>=layers.length)return;change(()=>{[layers[index],layers[next]]=[layers[next],layers[index]];index=next;});}
+ el('studioUp').onclick=()=>move(-1);el('studioDown').onclick=()=>move(1);el('studioUndo').onclick=()=>restore(undo,redo);el('studioRedo').onclick=()=>restore(redo,undo);
+ el('studioCanvas').onclick=e=>{if(points.length>=64)return;const svg=el('studioCanvas'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());if(p.x<0||p.x>24||p.y<0||p.y>24)return;points.push([Math.round(p.x*2)/2,Math.round(p.y*2)/2]);update();};
+ el('studioClearPoints').onclick=()=>{points=[];update();};el('studioFinish').onclick=()=>{if(points.length<2||layers.length>=12)return;const p=points.map((xy,i)=>`${i?'L':'M'} ${xy.join(' ')}`).join(' ')+(el('studioClosePath').checked?' Z':'');points=[];add(p);};
+ el('studioCancel').onclick=()=>dialog.close();el('studioForm').onsubmit=e=>{e.preventDefault();try{if(index>=0&&el('studioPath').value!==layers[index].p)throw new Error('Apply path changes before saving.');if(points.length)throw new Error('Finish drawing or clear points before saving.');const checked=validateLayers(layers);commit({id:el('studioId').value,name:el('studioName').value,tags:el('studioTags').value.split(',').map(x=>x.trim()).filter(Boolean),p:checked[0].p,layers:checked},editing);dialog.close();}catch(e){el('studioError').textContent=e.message;}};
+ return function open(icon=null){session++;editing=icon?.id??null;layers=icon?.layers?copy(icon.layers):[];el('studioDx').value=0;el('studioDy').value=0;el('studioScale').value=1;index=layers.length-1;points=[];undo=[];redo=[];el('studioId').value=icon?.id??'custom_';el('studioId').readOnly=!!icon;el('studioName').value=icon?.name??'';el('studioTags').value=icon?.tags.join(', ')??'';el('studioError').textContent='';update();dialog.showModal();};
+}
+
+
+
+
+
+
+
+
+const builtins=[...assets,...expansionAssets];
+let custom=[],collection=new Set();
+const $=id=>document.getElementById(id);
+const state={theme:'dark-fantasy',primary:'#b8a880',glow:0,stroke:2,size:72,category:'all',search:'',selected:null,mods:new Set()};
+let controller=null, styleTimer=null;
+const recoveryKey='rpg-forge-recovery-v2';let recoveryReady=false,lastRecovery=null;
+function persistRecovery(){
+ if(!recoveryReady||!$('autoSave').checked)return;
+ try{const text=JSON.stringify(makeWorkspace(state,custom,collection,builtins));if(text!==lastRecovery){localStorage.setItem(recoveryKey,text);lastRecovery=text;}$('recoveryStatus').textContent='Local recovery saved. Keep a JSON backup too.';}
+ catch(e){$('recoveryStatus').textContent='Local recovery failed. Save a JSON backup now.';}
+}
+function restoreRecovery(){
+ try{const text=localStorage.getItem(recoveryKey);if(text!==null){$('autoSave').checked=true;const w=validateWorkspace(JSON.parse(text),builtins);custom=w.custom;collection=new Set(w.collection);applyPreset(w.preset);$('recoveryStatus').textContent='Recovered local workspace.';}}
+ catch(e){$('recoveryStatus').textContent='Local recovery unavailable or invalid. Stored data was not replaced.';$('autoSave').checked=false;}
+ recoveryReady=true;
+ $('autoSave').onchange=()=>{if($('autoSave').checked)persistRecovery();else{try{localStorage.removeItem(recoveryKey);lastRecovery=null;$('recoveryStatus').textContent='Local recovery off; stored copy removed.';}catch(e){$('recoveryStatus').textContent='Could not remove stored copy.';}}};
+}
+const modLabels={fire_mod:'Ember Covenant · Fire',ice_mod:'Glacial Dominion · Ice',void_mod:'Void Convergence · Void'};
+const sizes={scale1x:24,scale2x:48,scale3x:72,scale4x:96,preset32:32,preset64:64};
+function catalog(){return [...builtins,...custom].map(base=>{
+  const a={...base,tags:[...base.tags],mod:null};
+  // Fixed precedence: fire < ice < void; last matching active pack wins the color/name.
+  for(const [id,pack] of Object.entries(mods))if(state.mods.has(id)){
+    const entry=pack.entries.find(e=>e.id===a.id);if(!entry)continue;a.mod=id;
+    for(const rule of entry.rules){if(rule.type==='REPLACE')a[rule.field]=rule.value;else if(rule.type==='EXTEND'&&rule.field==='tags')a.tags=[...new Set([...a.tags,...rule.value])];}
+  }return a;
+});}
+function filtered(all=catalog()){const q=state.search.trim().toLowerCase();return all.filter(a=>(!$('collectionOnly').checked||collection.has(a.id))&&(state.category==='all'||a.category===state.category)&&(!q||[a.name,a.id,a.category,...a.tags].some(x=>x.toLowerCase().includes(q))));}
+function pressed(el,yes){el.classList.toggle('active',yes);el.setAttribute('aria-pressed',String(yes));}
+function selection(){const a=catalog().find(x=>x.id===state.selected);const preview=$('selectedPreview');preview.hidden=!a;$('clearSelection').hidden=!a;if(a){preview.src=previewURL(a,state);$('selectedMetadata').textContent=`ID: ${a.id} · Tags: ${a.tags.join(', ')}`;}else{preview.removeAttribute('src');$('selectedMetadata').textContent='';}$('selectionInfo').textContent=a?`${a.name} · ${a.category}${a.mod?' · '+modLabels[a.mod]:''}`:'Select an icon to inspect it.';if(a&&!filtered().some(x=>x.id===a.id))$('selectionInfo').textContent+=' · Outside current filter';$('toggleCollection').hidden=!a;$('toggleCollection').textContent=a&&collection.has(a.id)?'Remove from collection':'Add to collection';$('removeCustom').hidden=!a||!custom.some(x=>x.id===a.id);$('editCustom').hidden=$('removeCustom').hidden;$('collectionCount').textContent=collection.size;$('exportScope').querySelector('[value=all]').textContent=`All ${builtins.length+custom.length} icons`;$('exportScope').querySelector('[value=selected]').disabled=!a;if(!a&&$('exportScope').value==='selected')$('exportScope').value='filtered';estimate();}
+function render(){const list=filtered(),grid=$('assetGrid');grid.replaceChildren();$('infIcons').textContent=list.length;
+  for(const a of list){const card=document.createElement('button');card.type='button';card.className='asset-item';card.dataset.assetId=a.id;card.setAttribute('aria-label',a.name);card.setAttribute('aria-pressed',String(state.selected===a.id));card.classList.toggle('selected',state.selected===a.id);card.classList.toggle('in-collection',collection.has(a.id));
+    const plate=document.createElement('span');plate.className='icon-plate';const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src=previewURL(a,state);img.alt='';img.width=42;img.height=42;plate.append(img);const label=document.createElement('span');label.className='item-label';label.textContent=a.name;card.append(plate,label);
+    if(a.mod){const badge=document.createElement('span');badge.className='mod-badge';badge.style.backgroundColor=modifierColors[a.mod];badge.title=modLabels[a.mod];card.append(badge);}
+    card.onclick=()=>{state.selected=a.id;for(const el of grid.children){const yes=el===card;el.classList.toggle('selected',yes);el.setAttribute('aria-pressed',String(yes));}selection();};grid.append(card);
+  }if(!list.length){const msg=document.createElement('p');msg.className='empty-state';msg.textContent='No matching icons. Try another search or category.';grid.append(msg);}selection();persistRecovery();}
+function setTheme(theme){state.theme=theme;document.body.dataset.theme=theme;pressed($('themeDark'),theme==='dark-fantasy');pressed($('themeSciFi'),theme==='sci-fi');persistRecovery();}
+function setSize(size){state.size=size;for(const [id,v] of Object.entries(sizes))pressed($(id),size===v);$('largeSize').value=Object.values(sizes).includes(size)?'':String(size);$('infSize').textContent=size+'px';estimate();persistRecovery();}
+function refreshStylePreviews(){
+  if(styleTimer!==null){clearTimeout(styleTimer);styleTimer=null;}
+  const byId=new Map(filtered().map(a=>[a.id,a]));
+  for(const card of $('assetGrid').querySelectorAll('.asset-item')){const a=byId.get(card.dataset.assetId);if(!a)continue;const img=card.querySelector('img'),src=previewURL(a,state);if(img.getAttribute('src')!==src)img.src=src;}
+  selection();persistRecovery();
+}
+function updateStyle(defer=false){state.primary=$('custPrimary').value;state.stroke=Number($('custStroke').value);state.glow=Number($('custGlow').value);$('custStrokeVal').textContent=state.stroke+'px';$('custGlowVal').textContent=state.glow;const colors={forest:'#73d6a0',ember:'#ff915d',arcane:'#b69aff',frost:'#80d9ff',gold:'#e8bd73',mono:'#ffffff'};$('palette').value=Object.keys(colors).find(k=>colors[k]===state.primary)??'';if(defer===true){if(styleTimer!==null)clearTimeout(styleTimer);styleTimer=setTimeout(refreshStylePreviews,120);}else refreshStylePreviews();}
+function scopedAssets(){const all=catalog(),scope=$('exportScope').value;return scope==='all'?all:scope==='selected'?all.filter(a=>a.id===state.selected):scope==='collection'?all.filter(a=>collection.has(a.id)):filtered(all);}
+function estimate(){const list=scopedAssets();let message=`${list.length} icons · ${state.size} × ${state.size} px`;try{planExport(list.length,state.size);try{planExport(list.length,state.size,true);}catch(e){message+=' · Atlas: '+e.message;}}catch(e){message+=' · '+e.message;}$('exportEstimate').textContent=message;}
+function status(text,progress){$('statLabel').textContent=text;if(progress!==undefined){$('pCont').style.display='block';$('pBar').style.width=progress+'%';$('statProg').textContent=progress+'%';$('pCont').setAttribute('aria-valuenow',String(progress));}}
+async function runExport(atlas){if(controller)return;const list=scopedAssets();if(!list.length){status('No matching icons to export.',0);return;}const settings={...state};controller=new AbortController();$('btnZip').disabled=$('btnAtlas').disabled=true;$('cancelExport').hidden=false;status('Forging '+list.length+' icons…',0);
+  try{const blob=await exportAssets(list,settings,{atlas,signal:controller.signal,onProgress:p=>status('Forging '+list.length+' icons…',p)});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`rpg_forge_${atlas?'atlas':'assets'}_${settings.size}px.zip`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status('Export ready ✓',100);}catch(e){status(e.name==='AbortError'?'Export cancelled.':'Export failed: '+e.message,0);if(e.name!=='AbortError')console.error(e);}finally{controller=null;$('btnZip').disabled=$('btnAtlas').disabled=false;$('cancelExport').hidden=true;}}
+function savePreset(){
+  const blob=new Blob([JSON.stringify(makePreset(state),null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='forge-preset.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('presetStatus').textContent='Preset saved.';
+}
+async function loadPreset(){
+  const input=$('loadPreset'),file=input.files[0];if(!file)return;input.disabled=true;$('presetStatus').textContent='Reading preset…';
+  try{if(file.size>16384)throw new Error('Preset exceeds 16 KiB.');const p=validatePreset(JSON.parse(await file.text()));
+    applyPreset(p);$('presetStatus').textContent='Loaded preset.';
+  }catch(e){$('presetStatus').textContent='Invalid preset. Settings unchanged.';}finally{input.value='';input.disabled=false;}
+}
+function applyPreset(p){const wasReady=recoveryReady;recoveryReady=false;setTheme(p.theme);setSize(p.size);$('custPrimary').value=p.primary;$('custStroke').value=p.stroke;$('custGlow').value=p.glow;state.mods=new Set(p.mods);for(const box of $('modPanelContainer').querySelectorAll('input[data-id]'))box.checked=state.mods.has(box.dataset.id);updateStyle();render();recoveryReady=wasReady;persistRecovery();}
+function downloadJSON(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+let editingId=null;
+function openCustom(icon=null){editingId=icon?.id??null;$('customId').value=icon?.id??'custom_';$('customId').readOnly=!!icon;$('customName').value=icon?.name??'';$('customPath').value=icon?.p??'M 4 4 L 20 4 L 20 20 L 4 20 Z';$('customTags').value=icon?.tags.join(', ')??'';$('customError').textContent='';$('customDialog').showModal();}
+function resetCatalogFilter(){state.category='all';state.search='';$('catalogSearch').value='';$('collectionOnly').checked=false;for(const b of $('categoryFilters').children)pressed(b,b.dataset.category==='all');}
+function commitCustom(raw,id){if(!id&&custom.length>=100)throw new Error('Maximum 100 custom icons.');const used=new Set([...builtins,...custom.filter(x=>x.id!==id)].map(a=>a.id));const a=validateCustomIcon(raw,used);const next=id?custom.map(x=>x.id===id?a:x):[...custom,a];makeWorkspace(state,next,collection,builtins);custom=next;state.selected=a.id;resetCatalogFilter();render();$('workspaceStatus').textContent='Custom icon saved. Save workspace to keep changes.';}
+function wireWorkshop(){
+  const openStudio=initStudio({getSettings:()=>state,commit:commitCustom});$('studioOpen').onclick=()=>openStudio();
+  $('collectionOnly').onchange=render;
+  $('toggleCollection').onclick=()=>{if(!state.selected)return;if(collection.has(state.selected))collection.delete(state.selected);else collection.add(state.selected);render();if(!$('toggleCollection').hidden)$('toggleCollection').focus();};
+  $('addFiltered').onclick=()=>{for(const a of filtered())collection.add(a.id);render();};
+  $('clearCollection').onclick=()=>{collection.clear();render();};
+  $('customOpen').onclick=()=>openCustom();$('editCustom').onclick=()=>{const a=custom.find(x=>x.id===state.selected);if(a){if(a.layers)openStudio(a);else openCustom(a);}};
+  $('customCancel').onclick=()=>$('customDialog').close();
+  $('customForm').onsubmit=e=>{e.preventDefault();try{commitCustom({id:$('customId').value,name:$('customName').value,p:$('customPath').value,tags:$('customTags').value.split(',').map(t=>t.trim()).filter(Boolean)},editingId);$('customDialog').close();}catch(err){$('customError').textContent=err.message;}};
+  $('removeCustom').onclick=()=>{const id=state.selected;if(!custom.some(a=>a.id===id))return;custom=custom.filter(a=>a.id!==id);collection.delete(id);state.selected=null;render();$('workspaceStatus').textContent='Custom icon removed.';$('catalogSearch').focus();};
+  $('saveWorkspace').onclick=()=>{try{downloadJSON('forge-workspace.json',makeWorkspace(state,custom,collection,builtins));$('workspaceStatus').textContent='Workspace saved.';}catch(e){$('workspaceStatus').textContent='Cannot save: '+e.message;}};
+  $('loadWorkspace').onchange=async()=>{const input=$('loadWorkspace'),file=input.files[0];if(!file)return;input.disabled=true;try{if(file.size>workspaceLimit)throw new Error('Workspace exceeds 512 KiB.');const w=validateWorkspace(JSON.parse(await file.text()),builtins);custom=w.custom;collection=new Set(w.collection);state.selected=null;resetCatalogFilter();applyPreset(w.preset);$('workspaceStatus').textContent='Loaded workspace.';}catch(e){$('workspaceStatus').textContent='Invalid workspace. Previous workspace unchanged.';}finally{input.value='';input.disabled=false;}};
+}
+function init(){
+  const filters=$('categoryFilters');for(const category of ['all',...new Set(builtins.map(a=>a.category)),'Custom']){const b=document.createElement('button');b.type='button';b.className='filter-btn';b.dataset.category=category;b.textContent=category==='all'?'All':category;pressed(b,category==='all');b.onclick=()=>{state.category=category;for(const el of filters.children)pressed(el,el===b);render();};filters.append(b);}
+  const panel=$('modPanelContainer'),heading=document.createElement('h2');heading.className='mod-title';heading.textContent='Reality Modifiers';panel.append(heading);for(const [id,label] of Object.entries(modLabels)){const el=document.createElement('label');el.className='mod-option';const box=document.createElement('input');box.type='checkbox';box.dataset.id=id;box.onchange=()=>{if(box.checked)state.mods.add(id);else state.mods.delete(id);render();};const dot=document.createElement('span');dot.className='mod-dot';dot.style.backgroundColor=modifierColors[id];el.append(box,dot,document.createTextNode(label));panel.append(el);}
+  $('themeDark').onclick=()=>setTheme('dark-fantasy');$('themeSciFi').onclick=()=>setTheme('sci-fi');for(const [id,size] of Object.entries(sizes))$(id).onclick=()=>setSize(size);
+  $('largeSize').onchange=e=>{if(e.target.value)setSize(Number(e.target.value));else setSize(72);};$('clearSelection').onclick=()=>{const id=state.selected;state.selected=null;render();(Array.from($('assetGrid').querySelectorAll('.asset-item')).find(el=>el.dataset.assetId===id)||$('catalogSearch')).focus();};$('exportScope').onchange=estimate;
+  for(const id of ['custPrimary','custStroke','custGlow']){$(id).oninput=()=>updateStyle(true);$(id).onchange=()=>updateStyle(true);}
+  $('palette').onchange=()=>{const color={forest:'#73d6a0',ember:'#ff915d',arcane:'#b69aff',frost:'#80d9ff',gold:'#e8bd73',mono:'#ffffff'}[$('palette').value];if(color){$('custPrimary').value=color;updateStyle();}};
+  $('resetStyle').onclick=()=>{$('custPrimary').value='#b8a880';$('custStroke').value=2;$('custGlow').value=0;updateStyle();};
+  wireWorkshop();$('savePreset').onclick=savePreset;$('loadPreset').onchange=loadPreset;
+  $('catalogSearch').oninput=e=>{state.search=e.target.value;render();};$('btnZip').onclick=()=>runExport(false);$('btnAtlas').onclick=()=>runExport(true);$('cancelExport').onclick=()=>controller?.abort();setTheme(state.theme);setSize(state.size);updateStyle();render();restoreRecovery();status(`Ready · ${builtins.length} icons loaded`,0);
+}
+init();
+
+</script>
+</body>
+</html>

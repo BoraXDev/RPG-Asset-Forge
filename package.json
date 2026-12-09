@@ -1,0 +1,11 @@
+{
+  "name": "rpg-asset-forge-recovered",
+  "version": "2.1.0-rc.4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs && node --test scripts/regression.mjs scripts/workshop.mjs scripts/studio.mjs scripts/quality.mjs",
+    "test:launch": "node scripts/launch_check.mjs"
+  }
+}

@@ -1,0 +1,72 @@
+name: Build and test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:launch
+      - run: sha256sum dist/index.html > /tmp/forge-build.sha256 && npm run build && sha256sum -c /tmp/forge-build.sha256
+  browser:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        browser: [chromium, firefox, webkit]
+        include:
+          - os: windows-latest
+            browser: chromium
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements-test.txt
+      - if: runner.os == 'Linux'
+        run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - if: runner.os == 'Windows'
+        run: python -m playwright install ${{ matrix.browser }}
+      - run: npm run build
+      - run: python scripts/launch_browser_test.py
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: python scripts/browser_test.py
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: python scripts/preset_test.py
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: python scripts/audit_test.py
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: python scripts/workshop_test.py
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: python scripts/studio_test.py
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: python scripts/quality_test.py
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: python scripts/release_test.py
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: python scripts/interaction_test.py
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: python scripts/stress_test.py
+        env:
+          BROWSER: ${{ matrix.browser }}

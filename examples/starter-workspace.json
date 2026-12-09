@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "preset": {
+    "version": 1,
+    "theme": "dark-fantasy",
+    "size": 64,
+    "primary": "#b8a880",
+    "stroke": 2,
+    "glow": 0,
+    "mods": []
+  },
+  "custom": [
+    {
+      "id": "custom_travel_marker",
+      "n": "custom_travel_marker",
+      "name": "Travel Marker",
+      "category": "Custom",
+      "tags": [
+        "travel",
+        "marker"
+      ],
+      "pack": "User Workshop",
+      "style": "Outline",
+      "p": "M 12 2 L 21 12 L 12 22 L 3 12 Z M 12 7 L 12 17 M 7 12 L 17 12"
+    }
+  ],
+  "collection": [
+    "forge_waypoint",
+    "forge_mountain_pass",
+    "forge_dungeon_gate",
+    "custom_travel_marker"
+  ]
+}

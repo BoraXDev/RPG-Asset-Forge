@@ -1,0 +1,40 @@
+import {validateLayers,validatePath,transformPath,importSvgLayers,pathCoordinates,editCoordinate} from './workshop.js';
+import {svgFor} from './render.js';
+// Only validated geometry is rendered; no raw SVG or markup is accepted.
+const studioShapes={rectangle:'M 5 5 L 19 5 L 19 19 L 5 19 Z',diamond:'M 12 2 L 22 12 L 12 22 L 2 12 Z',circle:'M 12 3 C 17 3 21 7 21 12 C 21 17 17 21 12 21 C 7 21 3 17 3 12 C 3 7 7 3 12 3 Z',triangle:'M 12 3 L 22 21 L 2 21 Z',line:'M 4 4 L 20 20',cross:'M 12 3 L 12 21 M 3 12 L 21 12'};
+export function initStudio({getSettings,commit}){
+ const el=id=>document.getElementById(id), dialog=el('studioDialog'), copy=x=>JSON.parse(JSON.stringify(x));
+ let layers=[],index=-1,undo=[],redo=[],editing=null,points=[],session=0;
+ const snapshot=()=>({layers:copy(layers),index});
+ function update(){
+   const select=el('studioLayers');select.replaceChildren();layers.forEach((l,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${l.fill?'Filled':'Outline'} · ${l.color??'Theme color'}`;select.append(o)});select.value=String(index);
+   const l=layers[index];for(const id of ['studioColor','studioInherit','studioFill','studioStroke','studioPath','studioApplyPath','studioRemove','studioUp','studioDown','studioTransform','studioDx','studioDy','studioScale','studioCoordinate','studioCoordinateValue','studioCoordinateApply'])el(id).disabled=!l;
+   if(l){el('studioColor').value=l.color??getSettings().primary;el('studioInherit').checked=l.color===null;el('studioFill').checked=l.fill;el('studioStroke').value=l.stroke;el('studioPath').value=l.p;}
+   else{el('studioPath').value='';}
+   const coord=el('studioCoordinate'),old=coord.value,values=l?pathCoordinates(l.p):[];coord.replaceChildren();values.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${v.command} / ${v.axis.toUpperCase()} = ${v.value}`;coord.append(o);});if(values.some((_,i)=>String(i)===old))coord.value=old;el('studioCoordinateValue').value=values[Number(coord.value)]?.value??'';
+   el('studioUp').disabled=index<=0;el('studioDown').disabled=index<0||index>=layers.length-1;el('studioUndo').disabled=!undo.length;el('studioRedo').disabled=!redo.length;el('studioAdd').disabled=layers.length>=12;el('studioFinish').disabled=points.length<2||layers.length>=12;el('studioClearPoints').disabled=!points.length;
+   const settings=getSettings(), svg=el('studioCanvas');svg.replaceChildren();
+   // Construct only SVG elements with validated path and style attributes.
+   for(const l of layers){const path=document.createElementNS('http://www.w3.org/2000/svg','path');const color=l.color??settings.primary;for(const [k,v] of Object.entries({d:l.p,fill:l.fill?color:'none',stroke:color,'stroke-width':l.stroke,'stroke-linecap':'round','stroke-linejoin':'round'}))path.setAttribute(k,v);svg.append(path);}
+   if(points.length){const path=document.createElementNS('http://www.w3.org/2000/svg','polyline');path.setAttribute('points',points.map(p=>p.join(',')).join(' '));path.setAttribute('fill','none');path.setAttribute('stroke','#8cecff');path.setAttribute('stroke-width','.4');svg.append(path);for(const [x,y] of points){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','.35');c.setAttribute('fill','#8cecff');svg.append(c);}}
+   el('studioLayerCount').textContent=`${layers.length}/12 layers · ${points.length} drawing points`;const preview=el('studioPreview');if(layers.length)preview.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgFor({layers},settings,96));else preview.removeAttribute('src');
+ }
+ function change(fn){const before=snapshot();fn();undo.push(before);if(undo.length>50)undo.shift();redo=[];el('studioError').textContent='';update();}
+ function add(p){if(layers.length>=12)return;change(()=>{layers.push({p:validatePath(p),color:null,fill:false,stroke:getSettings().stroke});index=layers.length-1;});}
+ function style(patch){if(index<0)return;change(()=>{layers[index]=validateLayers([{...layers[index],...patch}])[0]});}
+ function restore(from,to){if(!from.length)return;to.push(snapshot());const prev=from.pop();layers=prev.layers;index=prev.index;update();}
+ el('studioAdd').onclick=()=>add(studioShapes[el('studioShape').value]);el('studioLayers').onchange=e=>{index=Number(e.target.value);update();};
+ el('studioColor').onchange=e=>style({color:e.target.value});el('studioInherit').onchange=e=>style({color:e.target.checked?null:el('studioColor').value});el('studioFill').onchange=e=>style({fill:e.target.checked});el('studioStroke').onchange=e=>style({stroke:Number(e.target.value)});
+ el('studioCoordinate').onchange=()=>{const v=pathCoordinates(layers[index].p)[Number(el('studioCoordinate').value)];el('studioCoordinateValue').value=v.value;};
+ el('studioCoordinateApply').onclick=()=>{try{if(el('studioCoordinateValue').value==='')throw new Error('Enter a coordinate.');style({p:editCoordinate(layers[index].p,Number(el('studioCoordinate').value),Number(el('studioCoordinateValue').value))});}catch(e){el('studioError').textContent=e.message;}};
+ el('studioTransform').onclick=()=>{try{style({p:transformPath(layers[index].p,{dx:Number(el('studioDx').value),dy:Number(el('studioDy').value),scale:Number(el('studioScale').value)})});}catch(e){el('studioError').textContent=e.message;}};
+ el('studioSvgImport').onchange=async e=>{const input=e.target,file=input.files[0],started=session;if(!file)return;input.disabled=true;try{if(file.size>65536)throw new Error('SVG exceeds 64 KiB.');const incoming=importSvgLayers(await file.text());if(!dialog.open||session!==started)return;if(layers.length+incoming.length>12)throw new Error('Maximum 12 layers.');change(()=>{layers.push(...incoming);index=layers.length-1;});}catch(err){if(session===started&&dialog.open)el('studioError').textContent=err.message;}finally{input.value='';input.disabled=false;}};
+ el('studioApplyPath').onclick=()=>{try{style({p:validatePath(el('studioPath').value)});}catch(e){el('studioError').textContent=e.message;}};
+ el('studioRemove').onclick=()=>{if(index>=0)change(()=>{layers.splice(index,1);index=Math.min(index,layers.length-1);});};
+ function move(delta){const next=index+delta;if(index<0||next<0||next>=layers.length)return;change(()=>{[layers[index],layers[next]]=[layers[next],layers[index]];index=next;});}
+ el('studioUp').onclick=()=>move(-1);el('studioDown').onclick=()=>move(1);el('studioUndo').onclick=()=>restore(undo,redo);el('studioRedo').onclick=()=>restore(redo,undo);
+ el('studioCanvas').onclick=e=>{if(points.length>=64)return;const svg=el('studioCanvas'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());if(p.x<0||p.x>24||p.y<0||p.y>24)return;points.push([Math.round(p.x*2)/2,Math.round(p.y*2)/2]);update();};
+ el('studioClearPoints').onclick=()=>{points=[];update();};el('studioFinish').onclick=()=>{if(points.length<2||layers.length>=12)return;const p=points.map((xy,i)=>`${i?'L':'M'} ${xy.join(' ')}`).join(' ')+(el('studioClosePath').checked?' Z':'');points=[];add(p);};
+ el('studioCancel').onclick=()=>dialog.close();el('studioForm').onsubmit=e=>{e.preventDefault();try{if(index>=0&&el('studioPath').value!==layers[index].p)throw new Error('Apply path changes before saving.');if(points.length)throw new Error('Finish drawing or clear points before saving.');const checked=validateLayers(layers);commit({id:el('studioId').value,name:el('studioName').value,tags:el('studioTags').value.split(',').map(x=>x.trim()).filter(Boolean),p:checked[0].p,layers:checked},editing);dialog.close();}catch(e){el('studioError').textContent=e.message;}};
+ return function open(icon=null){session++;editing=icon?.id??null;layers=icon?.layers?copy(icon.layers):[];el('studioDx').value=0;el('studioDy').value=0;el('studioScale').value=1;index=layers.length-1;points=[];undo=[];redo=[];el('studioId').value=icon?.id??'custom_';el('studioId').readOnly=!!icon;el('studioName').value=icon?.name??'';el('studioTags').value=icon?.tags.join(', ')??'';el('studioError').textContent='';update();dialog.showModal();};
+}

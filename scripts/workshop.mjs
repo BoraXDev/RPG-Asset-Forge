@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {assets} from '../src/catalog.js';
+import {expansionAssets} from '../src/expansion.js';
+import {validatePath,validateCustomIcon,validateWorkspace,makeWorkspace} from '../src/workshop.js';
+const builtins=[...assets,...expansionAssets], settings={theme:'dark-fantasy',primary:'#123456',glow:10,stroke:2,size:72,mods:new Set()},icon={id:'custom_test',name:'Test',p:'M 2 2 L 22 22',tags:['test']};
+test('40 new unique paths validate independently of preserved catalog',()=>{assert.equal(expansionAssets.length,40);assert.equal(new Set(builtins.map(a=>a.id)).size,160);for(const a of expansionAssets)assert.ok(validatePath(a.p));});
+test('path grammar rejects markup, unsupported commands, malformed and oversized input',()=>{for(const p of ['M 2 2" onload="x','M 2 2 L 3','M 2 2','M 2 2 l 4 4','M 2 2 L 999 4','M 2 2 L 4 NaN','M 2 2 L 4 4 '.repeat(500),'L 2 2 M 4 4','M 2 2 A 2 2 0 2 0 4 4'])assert.throws(()=>validatePath(p));});
+test('custom identity and metadata constraints',()=>{const ids=new Set(builtins.map(a=>a.id));assert.throws(()=>validateCustomIcon({...icon,id:'sword_elegant'},ids));assert.throws(()=>validateCustomIcon({...icon,id:'custom_test'},new Set(['custom_test'])));assert.throws(()=>validateCustomIcon({...icon,tags:['x'.repeat(33)]},ids));assert.equal(validateCustomIcon(icon,ids).category,'Custom');});
+test('workspace round trip and rejection of duplicates, dangling references and malformed preset',()=>{const w=makeWorkspace(settings,[icon],new Set(['custom_test','sword_elegant']),builtins);assert.deepEqual(validateWorkspace(JSON.parse(JSON.stringify(w)),builtins),w);for(const bad of [{...w,collection:['missing']},{...w,collection:['custom_test','custom_test']},{...w,custom:[icon,icon]},{...w,preset:{...w.preset,primary:'bad'}},{...w,custom:Array(101).fill(icon)}])assert.throws(()=>validateWorkspace(bad,builtins));});

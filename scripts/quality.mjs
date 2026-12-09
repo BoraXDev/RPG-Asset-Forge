@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as w from '../src/workshop.js';
+test('canonical tiny coordinates remain valid on reload',()=>{const p=w.validatePath('M 0 0 L 0.0000001 12');assert.equal(w.validatePath(p),p);});
+test('translation and scaling preserve curve control points and H/V axes',()=>{assert.equal(w.transformPath('M 2 4 H 6 V 8 Q 10 12 14 16 Z',{dx:1,dy:-1,scale:0.5}),'M 8 7 H 10 V 9 Q 12 11 14 13 Z');});
+test('invalid transform is rejected atomically',()=>{assert.equal(typeof w.transformPath,'function');assert.throws(()=>w.transformPath('M 0 0 L 24 24',{scale:Infinity}));assert.throws(()=>w.transformPath('M 0 0 L 24 24',{dx:999}));});
+test('coordinate editing preserves command arity and only replaces requested point',()=>{const p='M 1 2 C 3 4 5 6 7 8 H 9 V 10 Z';assert.deepEqual(w.pathCoordinates(p).map(({axis,value})=>[axis,value]),[['x',1],['y',2],['x',3],['y',4],['x',5],['y',6],['x',7],['y',8],['x',9],['y',10]]);assert.equal(w.editCoordinate(p,4,12.5),'M 1 2 C 3 4 12.5 6 7 8 H 9 V 10 Z');assert.throws(()=>w.editCoordinate(p,100,2));assert.throws(()=>w.editCoordinate(p,1,Infinity));});
+test('oversized canonical path rejected before it can corrupt a saved workspace',()=>{const p='M0 0'+('L123.1234 123.1234').repeat(108);assert.ok(p.length<=2048);assert.throws(()=>w.validatePath(p),/Path exceeds/);});
+import {assets} from '../src/catalog.js';
+import {expansionAssets} from '../src/expansion.js';
+test('all 160 built-in paths can be edited without changing source catalog',()=>{for(const a of [...assets,...expansionAssets])assert.doesNotThrow(()=>w.validatePath(a.p),a.id);});
+test('arc radius scales, endpoint translates, rotation and flags remain unchanged',()=>{assert.equal(w.transformPath('M 12 2 A 10 10 30 1 0 12 22',{scale:0.5,dx:1,dy:2}),'M 13 9 A 5 5 30 1 0 13 19');});
+test('arc flags and radii validated; coordinate editor identifies arc fields',()=>{const p='M 12 2 A 10 10 30 1 0 12 22';assert.deepEqual(w.pathCoordinates(p).slice(2).map(x=>x.axis),['rx','ry','rotation','large-arc','sweep','x','y']);assert.throws(()=>w.editCoordinate(p,5,0.5));assert.throws(()=>w.validatePath('M 12 2 A -10 10 30 1 0 12 22'));assert.throws(()=>w.validatePath('M 12 2 A 10 10 30 2 0 12 22'));});
